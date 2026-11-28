@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Os 6 laboratórios de infra | Lab de Infra</title>
+<meta name="description" content="AD, DNS e DHCP, firewall, VLANs, backup e monitoramento: o que montar em casa, como provar e como quebrar e consertar. Grátis, em PDF.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Os 6 laboratórios que todo analista de infra deveria ter feito (grátis)">
+<meta property="og:description" content="O que montar em casa, como provar no portfólio e como quebrar e consertar. PDF grátis no seu e-mail.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labdeinfra.github.io/labs/">
+<meta property="og:image" content="https://labdeinfra.github.io/labs/img/labs-pagina.webp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/labs/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .heroi .wrap { align-items: start; }
+  .caixa-form { background: var(--cartao); color: var(--texto); border-radius: var(--raio); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+  .caixa-form h2 { font-size: 20px; color: var(--azul); }
+  .folha { position: relative; max-width: 460px; margin: 0 auto; }
+  .folha img { border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.35); background: #fff; }
+  .blocos { display: grid; gap: 12px; margin-top: 28px; }
+  @media (min-width: 720px) { .blocos { grid-template-columns: repeat(3, 1fr); } }
+  .bloco { background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 16px; }
+  .bloco strong { display: block; color: var(--azul); }
+  .bloco span { font-size: 15px; color: var(--suave); }
+</style>
+</head>
+<body class="pagina-form">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap" data-enter>
+      <div>
+        <span class="selo">Grátis · PDF de 2 páginas</span>
+        <h1>Os 6 laboratórios que todo analista de infra deveria ter feito</h1>
+        <p class="sub">AD, DNS e DHCP, firewall, VLANs, backup e monitoramento: o que montar em casa, como provar no portfólio e como quebrar e consertar.</p>
+        <div class="caixa-form">
+          <h2>Receba a lista no seu e-mail</h2>
+          <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+            <label for="NOME">Nome</label>
+            <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+            <label for="EMAIL">E-mail</label>
+            <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+            <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="locale" value="pt">
+            <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+            <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+          </form>
+          <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+          <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+        </div>
+      </div>
+      <div class="folha">
+        <img src="img/labs-pagina.webp" alt="Primeira página da lista: laboratórios de Active Directory, DNS e DHCP e firewall, cada um com o que montar, como provar e como quebrar e consertar" width="720" height="1018" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 class="titulo-secao">Os 6 laboratórios da lista</h2>
+      <p class="intro">Na ordem certa: cada um usa o anterior. Cerca de 19 horas no total, num PC com 16 GB de RAM.</p>
+      <div class="blocos">
+        <div class="bloco"><strong>1. Active Directory</strong><span>Domínio, OUs, usuários e GPO. Cerca de 4 h.</span></div>
+        <div class="bloco"><strong>2. DNS e DHCP</strong><span>Escopo, reserva e zona reversa. Cerca de 2 h.</span></div>
+        <div class="bloco"><strong>3. Firewall</strong><span>OPNsense ou pfSense como gateway, NAT e logs. Cerca de 3 h.</span></div>
+        <div class="bloco"><strong>4. VLANs</strong><span>Servidores e usuários separados, só o necessário liberado. Cerca de 3 h.</span></div>
+        <div class="bloco"><strong>5. Backup e restauração</strong><span>Backup do DC e restauração testada. Cerca de 3 h.</span></div>
+        <div class="bloco"><strong>6. Monitoramento</strong><span>Zabbix com alerta de disco, serviço e host. Cerca de 4 h.</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+</body>
+</html>

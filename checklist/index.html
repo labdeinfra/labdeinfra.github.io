@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Checklist de Saúde da Infraestrutura | Lab de Infra</title>
 <meta name="description" content="20 perguntas para achar os riscos do seu ambiente em 10 minutos. Grátis, em PDF.">
 <meta name="theme-color" content="#13263F">
@@ -29,7 +29,7 @@
   .bloco span { font-size: 15px; color: var(--suave); }
 </style>
 </head>
-<body>
+<body class="pagina-form">
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo">
   <div class="wrap">
@@ -45,13 +45,13 @@
         <span class="selo">Grátis · PDF de 1 página</span>
         <h1>Checklist de Saúde da Infraestrutura</h1>
         <p class="sub">20 perguntas para achar os riscos do seu ambiente em 10 minutos. Cada “não” é um risco que dá para corrigir esta semana.</p>
-        <div class="caixa-form" style="margin-top:28px">
+        <div class="caixa-form">
           <h2>Receba o checklist no seu e-mail</h2>
           <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAELQEKMcD7YbHQ7zJvVLfHXGqVL_axCbczKyaaPMGV3BWjLtEzsVflRgSHF0TkqyA88EYUwsooD8-9pj3Jh8DCVHEJyBNDgXzCqXsC_RO3p1RWOvDKHBe3EZ_EgiWZ8CBT2OVuzCiYB7zMxMgNcZiZceckAV-UCeKN9D5lIwfcml63IIINU1dT3wrQ-gAmuPhRJOddYyRjRUrA==" method="POST" target="envio">
             <label for="NOME">Nome</label>
-            <input type="text" id="NOME" name="NOME" autocomplete="given-name" required>
+            <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
             <label for="EMAIL">E-mail</label>
-            <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" spellcheck="false" required>
+            <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
             <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
             <input type="hidden" name="locale" value="pt">
             <button type="submit" class="botao botao-principal" id="botao">Quero o checklist</button>
@@ -88,18 +88,6 @@
     <nav aria-label="Rodapé"><a href="../">Início</a><a href="../kits/">Kits de documentação</a><a href="../privacidade/">Privacidade</a></nav>
   </div>
 </footer>
-<script>
-  (function () {
-    var form = document.getElementById('form'), botao = document.getElementById('botao');
-    var frame = document.getElementById('envio'), ok = document.getElementById('ok'), enviado = false;
-    form.addEventListener('submit', function () {
-      enviado = true; botao.disabled = true; botao.textContent = 'Enviando…';
-    });
-    frame.addEventListener('load', function () {
-      if (!enviado) return;
-      form.style.display = 'none'; ok.style.display = 'block'; ok.focus();
-    });
-  })();
-</script>
+<script src="../form.js"></script>
 </body>
 </html>

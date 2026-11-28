@@ -209,6 +209,17 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
 .legal { font-size: 13px; color: var(--suave); margin-top: 12px; }
 .legal a { color: var(--suave); }
 .sucesso { display: none; background: var(--verde-claro); color: var(--verde); border-radius: 12px; padding: 18px; font-weight: bold; }
+.form input { scroll-margin: 96px 0 40vh; }
+
+/* Páginas de isca: no celular o formulário fica logo abaixo do título, e o campo sobe acima do teclado */
+.pagina-form .caixa-form { margin-top: 28px; }
+@media (max-width: 899px) {
+  .pagina-form .heroi .wrap { padding-top: 20px; gap: 32px; }
+  .pagina-form .heroi h1 { font-size: 27px; margin: 8px 0 10px; }
+  .pagina-form .heroi .sub { font-size: 16px; }
+  .pagina-form .caixa-form { margin-top: 18px; padding: 18px; }
+  .pagina-form .form label:first-of-type { margin-top: 8px; }
+}
 
 /* Rodapé */
 .rodape { background: var(--azul-escuro); color: #B9C7D8; font-size: 14px; padding: 36px 0 calc(36px + env(safe-area-inset-bottom)); }
