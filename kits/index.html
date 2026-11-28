@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de Documentação de Infraestrutura | Lab de Infra</title>
+<meta name="description" content="Planilhas e modelos prontos para documentar inventário, rede, backup, acessos, mudanças e incidentes em uma semana. Garantia de 7 dias.">
+<meta property="og:title" content="Kit de Documentação de Infraestrutura">
+<meta property="og:description" content="Documente toda a sua infraestrutura em uma semana, sem começar do zero. Planilhas com alertas e modelos prontos.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labdeinfra.github.io/kits/">
+<meta property="og:image" content="https://labdeinfra.github.io/kits/capa.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/kits/">
+<link rel="icon" href="../perfil.png">
+<style>
+  :root {
+    --azul: #1F3A5F;
+    --azul-escuro: #162B47;
+    --azul-claro: #E8F0FA;
+    --amarelo: #FFD166;
+    --texto: #1A2430;
+    --suave: #5B6B7F;
+    --fundo: #F2F4F7;
+    --cartao: #FFFFFF;
+    --borda: #E3E8EF;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fundo); color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif; line-height: 1.55; font-size: 17px;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 0 16px 56px; }
+  header.topo { background: var(--azul); color: #fff; padding: 36px 16px 40px; text-align: center; }
+  header.topo .marca { font-size: 14px; letter-spacing: .04em; opacity: .85; text-decoration: none; color: #fff; }
+  header.topo h1 { font-size: 30px; line-height: 1.2; margin: 14px auto 12px; max-width: 640px; }
+  header.topo p { margin: 0 auto; max-width: 600px; opacity: .92; }
+  .botao {
+    display: inline-block; text-decoration: none; text-align: center; font-weight: bold;
+    padding: 15px 22px; border-radius: 12px; background: var(--amarelo); color: var(--azul-escuro);
+  }
+  header.topo .botao { margin-top: 22px; }
+  .capa { display: block; width: 100%; max-width: 360px; height: auto; margin: -24px auto 0; border-radius: 14px; box-shadow: 0 8px 24px rgba(22,43,71,.18); }
+  h2 { font-size: 22px; color: var(--azul); margin: 40px 0 10px; }
+  .caixa { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 18px 20px; }
+  .dor p { margin: 0 0 10px; }
+  .dor p:last-child { margin: 0; }
+  ul.lista { margin: 0; padding-left: 22px; }
+  ul.lista li { margin: 6px 0; }
+  .planos { display: grid; gap: 14px; }
+  @media (min-width: 640px) { .planos { grid-template-columns: 1fr 1fr; } }
+  .plano { background: var(--cartao); border: 1px solid var(--borda); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; }
+  .plano.destaque { border: 2px solid var(--azul); }
+  .plano .selo { align-self: flex-start; font-size: 12px; font-weight: bold; background: var(--azul); color: #fff; padding: 3px 10px; border-radius: 99px; margin-bottom: 8px; }
+  .plano h3 { margin: 0; color: var(--azul); font-size: 19px; }
+  .plano .preco { font-size: 30px; font-weight: bold; color: var(--azul); margin: 8px 0 2px; }
+  .plano .parcela { font-size: 14px; color: var(--suave); margin: 0 0 10px; }
+  .plano ul { padding-left: 20px; margin: 0 0 16px; font-size: 15px; flex: 1; }
+  .plano .botao { display: block; }
+  .extra { margin-top: 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .extra .preco { font-weight: bold; color: var(--azul); white-space: nowrap; }
+  .extra a { color: var(--azul); font-weight: bold; }
+  .garantia { background: var(--azul-claro); border-radius: 14px; padding: 18px 20px; }
+  .garantia strong { color: var(--azul); }
+  details { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 18px; margin-top: 10px; }
+  summary { cursor: pointer; font-weight: bold; color: var(--azul); }
+  details p { margin: 10px 0 0; }
+  .final { text-align: center; margin-top: 44px; }
+  .final p { font-size: 20px; font-weight: bold; color: var(--azul); margin: 0 0 14px; }
+  footer { text-align: center; font-size: 13px; color: var(--suave); margin-top: 44px; }
+  footer a { color: var(--suave); }
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="../">LAB DE INFRA</a>
+  <h1>Documente toda a sua infraestrutura em uma semana, sem começar do zero.</h1>
+  <p>Planilhas e modelos prontos, usados na prática por um analista de infraestrutura com 8 anos de experiência, para você parar de depender da memória do time.</p>
+  <a class="botao" href="#planos">Ver os kits</a>
+</header>
+
+<main>
+  <img class="capa" src="capa.jpg" alt="Capa do Kit de Documentação de Infraestrutura com a lista do que vem no kit" width="800" height="800">
+
+  <h2>Você já passou por isso?</h2>
+  <div class="caixa dor">
+    <p>O servidor caiu e ninguém sabe qual é o IP do gateway da VLAN de produção.</p>
+    <p>O backup roda todo dia, mas ninguém testou uma restauração este ano.</p>
+    <p>O ex-funcionário saiu há três meses e a conta dele ainda está ativa no AD.</p>
+    <p><strong>Documentação sempre fica para depois, até o dia em que ela faz falta.</strong></p>
+  </div>
+
+  <h2>O que vem no kit</h2>
+  <div class="caixa">
+    <ul class="lista">
+      <li><strong>Planilha com 5 controles:</strong> Inventário de Ativos (alerta de garantia vencendo), Endereçamento IP e VLANs, Matriz de Backup (alerta de teste vencido ou "NUNCA TESTADO"), Onboarding e Offboarding no AD, Controle de Mudanças.</li>
+      <li><strong>Runbook de Resposta a Incidentes</strong>, para ninguém improvisar às 3 da manhã.</li>
+      <li><strong>Relatório de Diagnóstico Técnico</strong>, para levar o problema ao gestor com causa e próximo passo.</li>
+      <li><strong>Documentação de Servidor</strong>, uma ficha por servidor.</li>
+      <li><strong>Guia de Uso</strong> com o plano da primeira semana: cerca de 1 hora por dia.</li>
+    </ul>
+    <p style="margin:14px 0 0;font-size:15px;color:var(--suave)">Tudo com exemplo preenchido (dados fictícios) e campos a preencher destacados. Funciona no Excel, LibreOffice ou Google Planilhas e no Word ou Google Docs.</p>
+  </div>
+
+  <h2>Para quem é</h2>
+  <div class="caixa">
+    <ul class="lista">
+      <li>Analista de suporte ou de infra que herdou um ambiente sem documentação.</li>
+      <li>TI único ou time pequeno de PME, que precisa mostrar organização para a diretoria ou para uma auditoria.</li>
+      <li>Quem quer parar de ser a "documentação viva" da empresa e conseguir tirar férias.</li>
+    </ul>
+  </div>
+
+  <h2 id="planos">Escolha o seu kit</h2>
+  <div class="planos">
+    <div class="plano destaque">
+      <span class="selo">Mais completo</span>
+      <h3>Kit Completo</h3>
+      <div class="preco">R$ 197</div>
+      <p class="parcela">pagamento único, em até 12x</p>
+      <ul>
+        <li>Planilha com os 5 controles</li>
+        <li>Runbook de incidentes</li>
+        <li>Relatório de diagnóstico</li>
+        <li>Documentação de servidor</li>
+        <li>Guia da primeira semana</li>
+      </ul>
+      <a class="botao checkout" href="https://pay.kiwify.com.br/SqroGPv">Quero o Kit Completo</a>
+    </div>
+    <div class="plano">
+      <h3>Kit Essencial</h3>
+      <div class="preco">R$ 97</div>
+      <p class="parcela">pagamento único</p>
+      <ul>
+        <li>Planilha com os 5 controles</li>
+        <li>Guia da primeira semana</li>
+      </ul>
+      <a class="botao checkout" href="https://pay.kiwify.com.br/YENBxM9">Quero o Kit Essencial</a>
+    </div>
+  </div>
+
+  <div class="caixa extra">
+    <div><strong style="color:var(--azul)">Pacote de Prompts para Infra</strong><br><span style="font-size:15px;color:var(--suave)">50 prompts para o dia a dia de infraestrutura. Em PDF, Word e para importar no Notion.</span></div>
+    <div style="text-align:right"><div class="preco">R$ 47</div><a class="checkout" href="https://pay.kiwify.com.br/1CUsKJH">Comprar</a></div>
+  </div>
+
+  <h2>Garantia</h2>
+  <div class="garantia">
+    <strong>7 dias para testar.</strong> Se não gostar, peça o reembolso pela própria plataforma e receba 100% de volta, sem perguntas.
+  </div>
+
+  <h2>Perguntas frequentes</h2>
+  <details>
+    <summary>Acho modelos de graça na internet. Por que pagar?</summary>
+    <p>Você acha modelos soltos, quase sempre em inglês e sem alerta nenhum. O kit é um conjunto em português que conversa entre si: inventário, rede, backup, acessos, mudanças e incidentes. A planilha avisa o que está vencendo, e o guia diz o que fazer em cada dia da primeira semana.</p>
+  </details>
+  <details>
+    <summary>Não tenho tempo nem para preencher. Vale a pena?</summary>
+    <p>O guia divide o trabalho em 5 dias, com cerca de 1 hora por dia. Comece pelos 3 servidores mais críticos e pela matriz de backup.</p>
+  </details>
+  <details>
+    <summary>Funciona no meu ambiente pequeno?</summary>
+    <p>Sim. Os modelos servem para 1 servidor ou para 100. Num ambiente pequeno, você preenche menos linhas.</p>
+  </details>
+  <details>
+    <summary>Os alertas funcionam no Google Planilhas?</summary>
+    <p>Sim. As fórmulas são simples (SE, HOJE, CONT.SE) e funcionam no Excel, no LibreOffice e no Google Planilhas.</p>
+  </details>
+  <details>
+    <summary>Posso usar o kit nos meus clientes?</summary>
+    <p>Os kits Essencial e Completo têm licença de uso individual, na empresa onde você trabalha. Uma licença para MSPs e consultores está em preparação.</p>
+  </details>
+  <details>
+    <summary>Como recebo o acesso?</summary>
+    <p>Por e-mail, logo após a aprovação do pagamento. Pix e cartão são aprovados na hora; boleto, em até 3 dias úteis.</p>
+  </details>
+  <details>
+    <summary>Tem atualizações?</summary>
+    <p>Sim, sem custo, enquanto o produto estiver à venda.</p>
+  </details>
+
+  <div class="final">
+    <p>Pare de apagar incêndio sem mapa.</p>
+    <a class="botao" href="#planos">Escolher meu kit</a>
+  </div>
+
+  <footer>
+    <p><a href="../">Lab de Infra</a> · Exemplos sempre fictícios. Os modelos não substituem consultoria jurídica.</p>
+  </footer>
+</main>
+<script>
+  // Repassa para o checkout os parâmetros da visita (afiliado da Kiwify e UTM).
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (!q.has('utm_source')) { q.set('utm_source', 'site'); q.set('utm_medium', 'kits'); }
+    document.querySelectorAll('a.checkout').forEach(function (a) {
+      var u = new URL(a.href);
+      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+</script>
+</body>
+</html>
