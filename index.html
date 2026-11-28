@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lab de Infra</title>
 <meta name="description" content="Do suporte a analista de infraestrutura, com laboratório em casa. Lista grátis dos 6 laboratórios.">
+<meta name="theme-color" content="#13263F">
 <meta property="og:title" content="Lab de Infra">
 <meta property="og:description" content="Do suporte a analista de infra, com laboratório em casa. Lista grátis dos 6 laboratórios.">
 <meta property="og:type" content="website">
@@ -16,85 +17,89 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://labdeinfra.github.io/">
 <link rel="icon" href="perfil.png">
+<link rel="stylesheet" href="estilo.css">
 <style>
-  :root {
-    --azul: #1F3A5F;
-    --azul-escuro: #162B47;
-    --amarelo: #FFD166;
-    --texto: #1A2430;
-    --suave: #5B6B7F;
-    --fundo: #F2F4F7;
-    --cartao: #FFFFFF;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--fundo); color: var(--texto);
-    font-family: Arial, Helvetica, sans-serif; line-height: 1.5;
-  }
-  main { max-width: 520px; margin: 0 auto; padding: 32px 16px 48px; }
-  .topo { text-align: center; }
-  .topo img { width: 96px; height: 96px; border-radius: 50%; }
-  h1 { font-size: 26px; margin: 12px 0 4px; color: var(--azul); }
-  .sub { margin: 0; color: var(--suave); }
-  .bagagem { margin: 8px 0 0; font-size: 14px; color: var(--suave); }
-  .botao {
-    display: block; text-decoration: none; text-align: center;
-    padding: 16px; border-radius: 12px; margin-top: 12px; font-weight: bold;
-  }
-  .principal { background: var(--amarelo); color: var(--azul-escuro); font-size: 18px; margin-top: 28px; }
-  .principal small { display: block; font-weight: normal; font-size: 14px; }
-  .secundario { background: var(--cartao); color: var(--azul); border: 2px solid var(--azul); }
-  h2 { font-size: 18px; color: var(--azul); margin: 36px 0 4px; }
-  .nota { margin: 0 0 8px; font-size: 14px; color: var(--suave); }
-  .kit {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    background: var(--cartao); border-radius: 12px; padding: 14px 16px; margin-top: 10px;
-    text-decoration: none; color: var(--texto); border: 1px solid #E3E8EF;
-  }
+  .bio { max-width: 560px; }
+  .perfil { text-align: center; }
+  .perfil img { width: 96px; height: 96px; border-radius: 50%; margin: 0 auto; border: 3px solid rgba(255,255,255,.18); }
+  .perfil h1 { font-size: 30px; margin: 14px 0 6px; }
+  .perfil p { color: #D7E2EF; }
+  .perfil .bagagem { font-size: 14px; color: #B9C7D8; margin-top: 6px; }
+  .lista { display: block; margin-top: 26px; background: var(--amarelo); color: var(--azul-escuro); border-radius: var(--raio); padding: 18px 20px; text-decoration: none; box-shadow: 0 10px 28px rgba(0,0,0,.25); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+  .lista:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(0,0,0,.3); }
+  .lista:active { transform: translateY(1px); }
+  .lista strong { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 19px; }
+  .lista strong svg { width: 22px; height: 22px; flex: none; transition: transform .2s var(--ease); }
+  .lista:hover strong svg { transform: translateX(3px); }
+  .lista span { display: block; font-size: 15px; margin-top: 4px; }
+  .redes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .rede { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.22); color: #fff; border-radius: 12px; text-decoration: none; font-weight: bold; transition: background .2s var(--ease), transform .2s var(--ease); }
+  .rede:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); }
+  .rede svg { width: 22px; height: 22px; }
+  .kits h2 { font-size: 22px; color: var(--azul); }
+  .kits .intro { font-size: 16px; margin-top: 6px; }
+  a.cartao.kit { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; align-items: center; margin-top: 12px; padding: 12px; }
+  .kit .mini { width: 76px; height: 66px; border-radius: 8px; overflow: hidden; border: 1px solid var(--linha); background: #fff; }
+  .kit .mini img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   .kit strong { display: block; color: var(--azul); }
-  .kit span { font-size: 14px; color: var(--suave); }
-  .preco { font-weight: bold; color: var(--azul); white-space: nowrap; }
-  footer { text-align: center; font-size: 13px; color: var(--suave); margin-top: 40px; }
-  footer a { color: var(--suave); }
+  .kit span { display: block; font-size: 14px; color: var(--suave); }
+  .kit b { color: var(--azul-escuro); white-space: nowrap; }
+  .mais { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; margin-top: 10px; }
 </style>
 </head>
 <body>
-<main>
-  <div class="topo">
-    <img src="perfil.png" alt="Logo do Lab de Infra" width="96" height="96">
-    <h1>Lab de Infra</h1>
-    <p class="sub">Do suporte a analista de infra, com laboratório em casa.</p>
-    <p class="bagagem">Feito por um analista de infraestrutura com 8 anos de experiência.</p>
-  </div>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap bio" data-enter style="display:block">
+      <div class="perfil">
+        <img src="perfil.png" alt="Logo do Lab de Infra" width="96" height="96">
+        <h1>Lab de Infra</h1>
+        <p>Do suporte a analista de infra, com laboratório em casa.</p>
+        <p class="bagagem">Feito por um analista de infraestrutura com 8 anos de experiência.</p>
+      </div>
+      <div>
+        <a class="lista" href="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==">
+          <strong>Lista grátis: os 6 laboratórios
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></strong>
+          <span>AD, DNS e DHCP, firewall, VLAN, backup e monitoramento. O PDF chega no seu e-mail.</span>
+        </a>
+        <div class="redes">
+          <a class="rede" href="https://www.youtube.com/@labdeinfra"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+          <a class="rede" href="https://www.instagram.com/labdeinfra/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF5A7A" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <a class="botao principal" href="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==">
-    📋 Lista grátis: os 6 laboratórios
-    <small>AD, DNS e DHCP, firewall, VLAN, backup e monitoramento. O PDF chega no seu e-mail.</small>
-  </a>
-
-  <a class="botao secundario" href="https://www.youtube.com/@labdeinfra">▶ Vídeos no YouTube</a>
-  <a class="botao secundario" href="https://www.instagram.com/labdeinfra/">📷 Instagram @labdeinfra</a>
-
-  <h2>Para quem já trabalha com infra</h2>
-  <p class="nota">Modelos prontos para documentar o ambiente. Pagamento único, sem mensalidade. Garantia de 7 dias. <a href="kits/" style="color:var(--azul);font-weight:bold">Ver o que vem em cada kit</a></p>
-
-  <a class="kit" href="https://pay.kiwify.com.br/SqroGPv?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=site">
-    <div><strong>Kit de Documentação de Infraestrutura</strong><span>Planilha com 5 controles, runbook de incidentes, relatório de diagnóstico, ficha de servidor e guia</span></div>
-    <div class="preco">R$ 197</div>
-  </a>
-  <a class="kit" href="https://pay.kiwify.com.br/YENBxM9?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=site">
-    <div><strong>Kit Essencial</strong><span>Planilha com 5 controles + guia da primeira semana</span></div>
-    <div class="preco">R$ 97</div>
-  </a>
-  <a class="kit" href="https://pay.kiwify.com.br/1CUsKJH?utm_source=instagram&amp;utm_medium=bio&amp;utm_campaign=site">
-    <div><strong>Pacote de Prompts para Infra</strong><span>50 prompts para o dia a dia de infraestrutura</span></div>
-    <div class="preco">R$ 47</div>
-  </a>
-
-  <footer>
-    <p><a href="checklist/">Checklist grátis para quem já é de infra</a> · <a href="privacidade/">Privacidade</a></p>
-    <p>@labdeinfra · Exemplos sempre fictícios. Nada aqui promete vaga ou salário.</p>
-  </footer>
+  <section class="kits" style="padding:40px 0 56px">
+    <div class="wrap bio">
+      <h2>Para quem já trabalha com infra</h2>
+      <p class="intro">Modelos prontos para documentar o ambiente. Pagamento único, garantia de 7 dias.</p>
+      <a class="cartao kit" href="kits/">
+        <div class="mini"><img src="kits/img/runbook.webp" alt="" width="720" height="631" loading="lazy"></div>
+        <div><strong>Kit de Documentação de Infraestrutura</strong><span>Planilha com 5 controles, runbook, relatório, ficha de servidor e guia</span></div>
+        <b>R$ 197</b>
+      </a>
+      <a class="cartao kit" href="kits/#planos">
+        <div class="mini"><img src="kits/img/guia.webp" alt="" width="720" height="631" loading="lazy"></div>
+        <div><strong>Kit Essencial</strong><span>Planilha com 5 controles e guia da primeira semana</span></div>
+        <b>R$ 97</b>
+      </a>
+      <a class="cartao kit" href="kits/#planos">
+        <div class="mini"><img src="kits/img/prompts.webp" alt="" width="720" height="631" loading="lazy"></div>
+        <div><strong>Pacote de Prompts para Infra</strong><span>50 prompts para o dia a dia de infraestrutura</span></div>
+        <b>R$ 47</b>
+      </a>
+      <a class="mais" href="checklist/">Checklist grátis: a saúde da sua infra em 10 minutos</a>
+    </div>
+  </section>
 </main>
+<footer class="rodape">
+  <div class="wrap">
+    <p>@labdeinfra · Exemplos sempre fictícios. Nada aqui promete vaga ou salário.</p>
+    <nav aria-label="Rodapé"><a href="kits/">Kits</a><a href="checklist/">Checklist grátis</a><a href="privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
 </body>
 </html>
