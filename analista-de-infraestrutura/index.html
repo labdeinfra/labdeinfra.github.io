@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analista de infraestrutura: o que faz e o que estudar | Lab de Infra</title>
+<meta name="description" content="O que um analista de infraestrutura faz no dia a dia, o que estudar em etapas e como provar o que sabe sem experiência formal.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Analista de infraestrutura: o que faz e o que estudar">
+<meta property="og:description" content="O que um analista de infraestrutura faz no dia a dia, o que estudar em etapas e como provar o que sabe sem experiência formal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/analista-de-infraestrutura/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/analista-de-infraestrutura/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Analista de infraestrutura: o que faz e o que estudar",
+  "mainEntityOfPage": "https://labdeinfra.github.io/analista-de-infraestrutura/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Analista de infraestrutura: o que faz e o que estudar"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Analista de infraestrutura: o que faz e o que estudar</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>O suporte costuma atender quem usa. A infraestrutura costuma cuidar do que fica por trás: servidores, rede, contas, cópias de segurança e monitoramento. Quem está no suporte já vê esse mundo de perto. Esta página mostra o que a função faz, o que estudar em ordem e como provar o que você sabe.</p>
+      <h2>O que costuma fazer no dia a dia</h2>
+      <ul><li><strong>Mantém os servidores no ar:</strong> atualizações, espaço em disco, serviços que param.</li><li><strong>Cuida das contas e permissões:</strong> usuários, grupos, políticas do domínio.</li><li><strong>Mantém a rede funcionando:</strong> endereços, DNS, DHCP, firewall e separação de redes.</li><li><strong>Cuida das cópias de segurança:</strong> confere se as cópias rodaram e testa a restauração.</li><li><strong>Acompanha o monitoramento:</strong> alertas de disco, de serviço e de máquina fora do ar.</li><li><strong>Documenta:</strong> inventário, procedimentos e relatórios de incidente.</li><li><strong>Planeja mudanças:</strong> o que muda, o risco, como voltar e quem aprova.</li></ul>
+      <h2>Suporte e infraestrutura: a diferença em 5 linhas</h2>
+      <p>A divisão varia conforme a empresa. No dia a dia, as duas equipes podem compartilhar tarefas. Como referência:</p>
+      <ol><li>O suporte resolve o chamado de uma pessoa; a infraestrutura resolve a causa que gera muitos chamados.</li><li>O suporte usa o sistema; a infraestrutura monta e mantém o sistema.</li><li>O suporte reseta uma senha; a infraestrutura define a política de senhas.</li><li>O suporte escala o problema; a infraestrutura investiga e registra a causa.</li><li>O suporte segue o procedimento; a infraestrutura escreve o procedimento.</li></ol>
+      <h2>O que estudar, em etapas</h2>
+      <p>Esta é a ordem sugerida pelo Lab: uma ordem que funciona, porque cada etapa usa a anterior. Se você já tem um ambiente montado, pode praticar tarefas separadamente. Para cada etapa, há um laboratório que você monta em casa e que prova o que aprendeu.</p>
+      <div class="rolar-tabela" role="region" aria-label="O que estudar, em etapas" tabindex="0"><table><thead><tr><th>Etapa</th><th>Tarefa do dia a dia</th><th>O que estudar</th><th>Laboratório que prova</th></tr></thead><tbody><tr><td>1</td><td>Criar contas, resetar senhas, aplicar políticas</td><td>Domínio, unidades organizacionais, usuários, grupos e políticas de grupo</td><td>Active Directory: domínio, OUs, usuários e uma política aplicada</td></tr><tr><td>2</td><td>Resolver "tem rede, mas o sistema não abre"</td><td>Como nomes viram endereços e como as máquinas recebem IP</td><td>DNS e DHCP: escopo, reserva e zona reversa</td></tr><tr><td>3</td><td>Liberar ou bloquear um acesso</td><td>Regras, tradução de endereços e registros do firewall</td><td>Firewall como porta de saída da rede, com registros</td></tr><tr><td>4</td><td>Separar servidores de usuários</td><td>Redes virtuais e o que passa entre elas</td><td>VLANs: servidores e usuários separados, só o necessário liberado</td></tr><tr><td>5</td><td>Garantir que dá para recuperar um dado</td><td>Cópia, retenção e teste de restauração</td><td>Backup do servidor e uma restauração testada</td></tr><tr><td>6</td><td>Saber do problema antes do usuário</td><td>Alertas, limites e o que observar</td><td>Monitoramento com alerta de disco, serviço e máquina</td></tr></tbody></table></div>
+      <p>A lista completa dos 6 laboratórios, com o que montar em cada um, está na página dos laboratórios. Comece pelo primeiro: o <a href="/laboratorio-active-directory/?utm_source=site&amp;utm_medium=analista-de-infraestrutura&amp;utm_campaign=guia-analista-infra">laboratório de Active Directory em casa</a>.</p>
+      <div class="chamada"><p><strong>A coluna da direita é a lista dos 6 laboratórios.</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=analista-de-infraestrutura&amp;utm_campaign=guia-analista-infra">lista em PDF, por e-mail</a>.</p></div>
+      <h2>Como provar o que você sabe sem experiência formal</h2>
+      <p>Na entrevista, você pode usar o registro do laboratório para explicar o que montou e como investigou uma falha. Sem experiência no cargo, esse registro é a sua prova.</p>
+      <ol><li><strong>Guarde a prova de cada laboratório:</strong> um print do resultado, o comando que você usou e quanto tempo levou.</li><li><strong>Quebre e conserte, só nas máquinas virtuais do laboratório:</strong> pare um serviço, veja o sintoma e anote o caminho até a causa. É o que mais se parece com o dia a dia.</li><li><strong>Escreva um relatório de incidente</strong> de cada falha que você provocou. Use o <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=analista-de-infraestrutura&amp;utm_campaign=guia-analista-infra">modelo de relatório de incidente</a>.</li><li><strong>Escreva um procedimento</strong> para um problema que se repete. Veja o <a href="/runbook/?utm_source=site&amp;utm_medium=analista-de-infraestrutura&amp;utm_campaign=guia-analista-infra">modelo de runbook</a>.</li><li><strong>Mantenha um inventário</strong> das máquinas do laboratório. Veja a <a href="/inventario-ti/?utm_source=site&amp;utm_medium=analista-de-infraestrutura&amp;utm_campaign=guia-analista-infra">planilha de inventário de TI</a>.</li><li><strong>Leve para a entrevista:</strong> escolha um laboratório e conte o que montou, o que quebrou e como descobriu a causa.</li></ol>
+      <p>Nada disso substitui a experiência no cargo. Mas mostra, com evidência, o que você sabe fazer hoje.</p>
+      <h2>Por onde começar esta semana</h2>
+      <ol><li><strong>Separe um horário fixo.</strong> O Lab estima cerca de 4 horas para o primeiro laboratório, e o tempo varia conforme o PC e a instalação. Uma sugestão de agenda: duas noites.</li><li><strong>Monte só a etapa 1.</strong> Não pule para firewall antes de ter um domínio funcionando.</li><li><strong>Abra um documento de registro</strong> antes de começar. Anote cada comando e cada erro.</li><li><strong>No fim, escreva três linhas:</strong> o que você montou, o que quebrou e como descobriu a causa.</li></ol>
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>

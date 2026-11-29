@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratório de Active Directory em casa: passo a passo | Lab de Infra</title>
+<meta name="description" content="Monte um laboratório de Active Directory no seu PC com VirtualBox e versões de avaliação: máquinas, passos, 5 exercícios de suporte e erros comuns.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Laboratório de Active Directory em casa: passo a passo">
+<meta property="og:description" content="Monte um laboratório de Active Directory no seu PC com VirtualBox e versões de avaliação: máquinas, passos, 5 exercícios de suporte e erros comuns.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/laboratorio-active-directory/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/laboratorio-active-directory/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Laboratório de Active Directory em casa: passo a passo",
+  "mainEntityOfPage": "https://labdeinfra.github.io/laboratorio-active-directory/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Laboratório de Active Directory em casa: passo a passo"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Laboratório de Active Directory em casa: passo a passo</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Quem trabalha no suporte reseta senha e desbloqueia conta todo dia. Mas quase nunca vê o outro lado: como o domínio foi montado. Este laboratório mostra esse lado, num PC de casa, com programas gratuitos ou em versão de avaliação.</p>
+      <h2>O que você precisa</h2>
+      <ul><li><strong>Um PC x64 com virtualização habilitada</strong> na BIOS ou UEFI, <strong>16 GB de memória</strong> e espaço para os dois discos virtuais (50 + 64 GB), as ISOs e as cópias. Os 16 GB e o tamanho dos discos são escolhas deste guia, não mínimos oficiais.</li><li><strong>VirtualBox</strong>, gratuito (<a href="https://www.virtualbox.org/wiki/Downloads">download oficial</a>; versão 7.2.22 em 29/11/2026). Só o pacote base é necessário.</li><li><strong>Windows Server 2025, avaliação de 180 dias</strong>, em ISO (<a href="https://www.microsoft.com/pt-br/evalcenter/evaluate-windows-server-2025">Evaluation Center da Microsoft</a>). A avaliação precisa ser ativada pela internet nos primeiros 10 dias.</li><li><strong>Windows 11 Enterprise, avaliação de 90 dias</strong> (<a href="https://www.microsoft.com/pt-br/evalcenter/evaluate-windows-11-enterprise">Evaluation Center</a>). O Evaluation Center pede uma conta Microsoft. Use a Enterprise: ela entra em domínio.</li></ul>
+      <h2>As duas máquinas virtuais</h2>
+      <div class="rolar-tabela" role="region" aria-label="As duas máquinas virtuais" tabindex="0"><table><thead><tr><th>Máquina</th><th>Sistema</th><th>Memória e processador</th><th>Disco</th><th>IP fixo na rede <code>lab</code></th></tr></thead><tbody><tr><td>DC01 (servidor de domínio)</td><td>Windows Server 2025 com Experiência Desktop</td><td>4 GB</td><td>50 GB</td><td>192.168.10.10/24, sem gateway, DNS 192.168.10.10</td></tr><tr><td>CLI01 (cliente)</td><td>Windows 11 Enterprise</td><td>4 GB, 2 processadores</td><td>64 GB</td><td>192.168.10.20/24, sem gateway, DNS 192.168.10.10</td></tr></tbody></table></div>
+      <p>Cada máquina tem <strong>um adaptador de rede só</strong>. Ele começa em <strong>NAT</strong>, para a instalação e a ativação, e depois passa para a <strong>Rede interna <code>lab</code></strong>, antes de criar o domínio.</p>
+      <p>Mínimos oficiais: o Windows Server 2025 pede 2 GB de memória (4 GB recomendados com interface gráfica) e 32 GB de disco como mínimo absoluto (<a href="https://learn.microsoft.com/pt-br/windows-server/get-started/hardware-requirements">requisitos</a>). O Windows 11 pede 4 GB, 64 GB, 2 núcleos, UEFI com Secure Boot e TPM 2.0 (<a href="https://learn.microsoft.com/pt-br/windows/whats-new/windows-11-requirements">requisitos</a>). No CLI01, com a máquina desligada, vá em <strong>Configurações › Sistema › Placa-mãe</strong> e ligue <strong>UEFI</strong>, <strong>Secure Boot</strong> e <strong>TPM 2.0</strong> (<a href="https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/working-with-vms.html">ajustes da máquina virtual</a>).</p>
+      <h2>Passo a passo</h2>
+      <p>Os comandos são do Windows PowerShell, aberto como administrador. O nome do adaptador muda de máquina para máquina: veja com <code>Get-NetAdapter</code> e use esse nome onde aparece "Ethernet".</p>
+      <ol>
+        <li><p><strong>Instale as duas máquinas com NAT.</strong></p><p>Crie as duas máquinas com a ISO oficial e o adaptador em NAT. No servidor, escolha a opção com Experiência Desktop. Termine a instalação e ative as duas avaliações pela internet.</p><p>Confira: as duas abrem a área de trabalho e mostram o Windows ativado.</p></li>
+        <li><p><strong>Dê nome ao servidor.</strong></p><pre class="cmd"><code>Rename-Computer -NewName DC01 -Restart</code></pre><p>Confira: depois de reiniciar, <code>hostname</code> mostra DC01.</p></li>
+        <li><p><strong>Passe as duas máquinas para a rede interna.</strong></p><p>Desligue as duas máquinas. Em cada uma, troque o adaptador de NAT para <strong>Rede interna</strong> com o nome <code>lab</code>. Ligue de novo. Depois desse passo, as máquinas ficam sem internet, de propósito.</p><p>No DC01, depois do reinício, veja o nome do adaptador com <code>Get-NetAdapter</code> e configure:</p><pre class="cmd"><code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.10.10 -PrefixLength 24
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.10.10</code></pre><p>Confira: <code>Get-NetIPAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4</code> mostra 192.168.10.10.</p></li>
+        <li><p><strong>Instale o Active Directory e crie o domínio.</strong></p><pre class="cmd"><code>Install-WindowsFeature -Name AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName lab.empresa-exemplo.local -DomainNetbiosName LAB -InstallDns</code></pre><p>O segundo comando pede a senha do modo de restauração e reinicia o servidor. Confira depois: <code>Get-ADDomain</code> mostra o domínio.</p><p>Num laboratório isolado, o nome <code>.local</code> funciona. Numa empresa, a Microsoft recomenda um subdomínio de um domínio registrado e não recomenda <code>.local</code> (<a href="https://learn.microsoft.com/pt-br/windows-server/identity/ad-ds/plan/selecting-the-forest-root-domain">escolha do nome do domínio raiz</a>).</p></li>
+        <li><p><strong>Coloque o cliente no domínio.</strong></p><p>No CLI01, configure o IP 192.168.10.20/24 e o DNS 192.168.10.10 do mesmo jeito, com o nome do adaptador dele. O DNS do cliente aponta <strong>só</strong> para o DC01. Confira se o cliente acha o controlador de domínio:</p><pre class="cmd"><code>Resolve-DnsName -Name _ldap._tcp.dc._msdcs.lab.empresa-exemplo.local -Type SRV</code></pre><p>Esperado: a resposta aponta para o DC01. Depois, no Windows PowerShell como administrador local:</p><pre class="cmd"><code>Add-Computer -DomainName lab.empresa-exemplo.local -Credential (Get-Credential) -Restart</code></pre><p>Na janela, informe uma conta com permissão no domínio, no formato <code>LAB\nome-da-conta</code>.</p><p>Confira: depois de reiniciar, entre com uma conta do domínio.</p></li>
+      </ol>
+      <div class="chamada"><p><strong>Este é o 1º dos 6 laboratórios.</strong> Receba a <a href="/labs/?utm_source=site&amp;utm_medium=laboratorio-active-directory&amp;utm_campaign=guia-laboratorio-ad">lista completa, na ordem, por e-mail</a>: AD, DNS e DHCP, firewall, VLANs, backup e monitoramento.</p></div>
+      <h2>5 exercícios de suporte</h2>
+      <p>Faça no DC01 e confira no CLI01.</p>
+      <ol>
+        <li><p><strong>Crie uma OU e um usuário.</strong></p><pre class="cmd"><code>New-ADOrganizationalUnit -Name Financeiro -Path "DC=lab,DC=empresa-exemplo,DC=local"
+New-ADUser -Name usuario.teste -SamAccountName usuario.teste -Path "OU=Financeiro,DC=lab,DC=empresa-exemplo,DC=local" -AccountPassword (Read-Host -AsSecureString "Senha") -Enabled $true</code></pre><p>Confira: entre no CLI01 com <code>LAB\usuario.teste</code>.</p></li>
+        <li><p><strong>Redefina a senha, como num chamado.</strong></p><pre class="cmd"><code>Set-ADAccountPassword -Identity usuario.teste -Reset -NewPassword (Read-Host -AsSecureString "Nova senha")
+Set-ADUser -Identity usuario.teste -ChangePasswordAtLogon $true</code></pre><p>Confira: no próximo login, o Windows pede uma senha nova.</p></li>
+        <li><p><strong>Aplique uma GPO.</strong></p><pre class="cmd"><code>New-GPO -Name "Bloquear Painel de Controle" | New-GPLink -Target "OU=Financeiro,DC=lab,DC=empresa-exemplo,DC=local"</code></pre><p>No <code>gpmc.msc</code>, edite a GPO: <strong>Configuração do Usuário › Políticas › Modelos Administrativos › Painel de Controle › Proibir o acesso ao Painel de Controle e às configurações do computador</strong>. Marque <strong>Habilitado</strong>. No CLI01, entre como <code>LAB\usuario.teste</code> e, nessa sessão, rode <code>gpupdate /force</code> e depois <code>gpresult /scope user /r</code>.</p><p>Confira: a GPO aparece no <code>gpresult</code> e o Painel de Controle não abre.</p></li>
+        <li><p><strong>Ingresse outro cliente no domínio.</strong> Use um cliente novo e limpo, com nome e IP próprios (por exemplo, CLI02 e 192.168.10.21). Repita o passo 5 e cronometre.</p></li>
+        <li><p><strong>Quebre o DNS e conserte.</strong> No CLI01, troque o DNS para um endereço livre da rede <code>lab</code>, onde não há servidor DNS (por exemplo, 192.168.10.250). Rode <code>Clear-DnsClientCache</code> e tente <code>Resolve-DnsName lab.empresa-exemplo.local</code>: falha. Volte o DNS para 192.168.10.10, limpe o cache de novo e confira que responde.</p></li>
+      </ol>
+      <p><strong>Guarde como prova</strong> de cada exercício: um print do resultado, o comando usado e o tempo que levou.</p>
+      <h2>Três problemas e como verificar</h2>
+      <ol>
+        <li><strong>O cliente não encontra o controlador de domínio</strong> ao tentar entrar no domínio. Comece pelo DNS: o cliente deve usar só 192.168.10.10. Rode a consulta SRV do passo 5. Se o registro existir, confira a rede e a conexão com o DC01.</li>
+        <li><strong>O Windows não oferece a opção de domínio.</strong> Veja a edição em Configurações › Sistema › Sobre. Se for Home, use o Windows 11 Enterprise, como na tabela.</li>
+        <li><strong>O endereço do servidor mudou.</strong> Confira se o adaptador está na rede <code>lab</code> e se o IP é o fixo, 192.168.10.10. Restaure o IP fixo e valide de novo o DNS e a consulta SRV.</li>
+      </ol>
+      <h2>Para continuar</h2>
+      <p>Quando o laboratório quebrar, registre o que aconteceu com o <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=laboratorio-active-directory&amp;utm_campaign=guia-laboratorio-ad">modelo de relatório de incidente</a>. Para anotar as máquinas que você criou, veja a <a href="/inventario-ti/?utm_source=site&amp;utm_medium=laboratorio-active-directory&amp;utm_campaign=guia-laboratorio-ad">planilha de inventário de TI</a>.</p>
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>

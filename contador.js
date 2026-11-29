@@ -12,10 +12,11 @@
   var CAMPANHAS = {
     utm_source: ['instagram', 'vivaolinux', 'brevo', 'site'],
     utm_medium: ['bio', 'dm', 'comunidade', 'email',
-                 'raiz', 'labs', 'kits', 'checklist', 'inventario-ti', 'runbook', 'relatorio-incidente'],
+                 'raiz', 'labs', 'kits', 'checklist', 'inventario-ti', 'runbook', 'relatorio-incidente',
+                 'laboratorio-active-directory', 'analista-de-infraestrutura'],
                  /* a página da oferta entra aqui no mesmo commit em que ela for publicada (publicar.sh --oferta) */
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits',
-                   'guia-inventario', 'guia-runbook', 'guia-relatorio']
+                   'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra']
   };
   try {
     if (location.protocol !== 'https:' || location.hostname !== 'labdeinfra.github.io') return;
