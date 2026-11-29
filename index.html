@@ -101,5 +101,17 @@
     <nav aria-label="Rodapé"><a href="kits/">Kits</a><a href="checklist/">Checklist grátis</a><a href="privacidade/">Privacidade</a></nav>
   </div>
 </footer>
+<script>
+  (function () {
+    // Repassa a origem da visita (UTM e afiliado) para as páginas internas, como em /kits/. Sem UTM, nada muda.
+    var q = location.search;
+    if (!q) return;
+    document.querySelectorAll('a[href^="kits/"], a[href^="labs/"], a[href^="checklist/"]').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      new URLSearchParams(q).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+</script>
 </body>
 </html>
