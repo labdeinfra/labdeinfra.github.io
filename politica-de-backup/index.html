@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de backup: modelo, exemplo e teste de restore | Lab de Infra</title>
+<meta name="description" content="Modelo de política de backup de 1 página para empresa pequena, com exemplo preenchido, tabela de retenção, regra 3-2-1 e registro de teste de restore.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Política de backup: modelo, exemplo e teste de restore">
+<meta property="og:description" content="Modelo de política de backup de 1 página para empresa pequena, com exemplo preenchido, tabela de retenção, regra 3-2-1 e registro de teste de restore.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/politica-de-backup/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/politica-de-backup/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .modelo { background: var(--cartao); border: 1px solid var(--linha); border-top: 4px solid var(--azul); border-radius: var(--raio-p); padding: 18px 20px; margin: 18px 0 22px; }
+  .modelo p { margin: 0 0 10px; }
+  .modelo ol { margin: 0; }
+  .rolar-tabela td { min-width: 90px; }
+  .rolar-tabela code { white-space: nowrap; overflow-wrap: normal; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Política de backup: modelo, exemplo e teste de restore",
+  "mainEntityOfPage": "https://labdeinfra.github.io/politica-de-backup/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Política de backup: modelo, exemplo e teste de restore"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Política de backup: modelo, exemplo e teste de restore</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Backup que ninguém testou é uma aposta. Uma política de backup diz por escrito o que é copiado, com que frequência, por quanto tempo, para onde e como se prova que dá para restaurar. Para começar, use o modelo de uma página e mantenha a tabela e o registro à parte.</p>
+      <h2>A regra 3-2-1, em 3 linhas</h2>
+      <ul><li><strong>3</strong> cópias de cada arquivo importante: o original e mais duas.</li><li><strong>2</strong> tipos de mídia diferentes, para não perder tudo pelo mesmo motivo.</li><li><strong>1</strong> cópia fora do local, fora do prédio da empresa.</li></ul>
+      <p>Fonte: US-CERT/CISA, <a href="https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf">Data Backup Options</a> (PDF com metadados de 2012). Para ransomware, a CISA recomenda também manter cópias <strong>offline e cifradas</strong> e testar a restauração com regularidade (<a href="https://www.cisa.gov/stopransomware/ransomware-guide">#StopRansomware Guide</a>, outubro de 2023).</p>
+      <h2>Modelo de política (1 página)</h2>
+      <p>Copie e preencha os campos entre colchetes.</p>
+      <div class="modelo">
+        <p><strong>Política de backup · [Nome da empresa]</strong> · versão [n] · aprovada em [data] por [função]</p>
+        <ol><li><strong>Objetivo.</strong> Definir como copiar os dados de [sistemas] e verificar se podem ser restaurados.</li><li><strong>Escopo.</strong> Vale para os sistemas da tabela de retenção. Sistema novo entra na tabela antes de ir para produção.</li><li><strong>Responsáveis.</strong> [Função] executa e acompanha os backups. [Função] aprova mudanças nesta política.</li><li><strong>Frequência e retenção.</strong> Definidas por sistema, conforme a criticidade, na tabela de retenção.</li><li><strong>Cópias.</strong> Cada sistema tem pelo menos uma cópia fora do local e uma cópia offline ou que não possa ser alterada.</li><li><strong>Teste de restauração.</strong> Cada sistema crítico tem um teste de restauração a cada [prazo], registrado no registro de testes.</li><li><strong>Falhas.</strong> Backup com falha é tratado como incidente no mesmo dia útil.</li><li><strong>Revisão.</strong> Esta política é revista a cada [prazo] e após mudança relevante no ambiente.</li></ol>
+      </div>
+      <p>A frequência e o tempo de guarda dependem de quanto cada sistema é crítico e de quanto dado se aceita perder. O NIST recomenda decidir isso a partir da análise de impacto de cada sistema (<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf">SP 800-34 Rev. 1</a>, maio de 2010, atualizada em 11/11/2010). Os números do exemplo abaixo são escolhas da empresa fictícia, não regra.</p>
+      <h2>Exemplo preenchido</h2>
+      <p>Caso fictício: <strong>Empresa Exemplo Ltda.</strong>, domínio <code>empresa-exemplo.local</code>, 25 computadores.</p>
+      <p><strong>Tabela de retenção</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="Tabela de retenção" tabindex="0"><table><thead><tr><th>Sistema</th><th>Dados</th><th>Criticidade</th><th>Frequência</th><th>Guarda</th><th>Destino</th><th>Fora do local?</th><th>Offline ou imutável?</th></tr></thead><tbody><tr><td><code>srv-arq01</code> (192.168.10.10)</td><td>Pastas dos setores</td><td>Alta</td><td>Diária, 22h</td><td>30 dias</td><td>NAS local + nuvem</td><td>Sim (nuvem)</td><td>Sim, no exemplo: retenção imutável de 30 dias, testada contra alteração e exclusão</td></tr><tr><td><code>srv-erp01</code> (192.168.10.12)</td><td>Banco do ERP</td><td>Alta</td><td>Diária, 23h</td><td>30 dias</td><td>NAS local + disco externo</td><td>Sim (disco levado semanalmente)</td><td>Sim: disco cifrado e desconectado após o backup</td></tr><tr><td><code>dc01</code> (192.168.10.5)</td><td>Controlador de domínio</td><td>Alta</td><td>Diária, 21h</td><td>14 dias</td><td>NAS local + nuvem</td><td>Sim (nuvem)</td><td>Sim, no exemplo: retenção imutável de 14 dias, testada contra alteração e exclusão</td></tr><tr><td>Notebooks do comercial</td><td>Pasta de documentos</td><td>Média</td><td>Semanal</td><td>8 semanas</td><td>Nuvem</td><td>Sim</td><td><strong>Não: exceção registrada</strong> (abaixo)</td></tr></tbody></table></div>
+      <p><strong>Exceção registrada:</strong> os notebooks do comercial têm só a cópia na nuvem, sem a segunda cópia nem cópia offline ou imutável, porque ficam fora da sede. Risco aceito pela gestão de TI em 01/12/2026; revisão em 90 dias.</p>
+      <p>Responsáveis: equipe de Infraestrutura executa; gestão de TI aprova. Teste de restauração: a cada 90 dias em cada sistema de criticidade alta.</p>
+      <h2>Registro de teste de restauração</h2>
+      <p>Copie uma linha por teste.</p>
+      <div class="rolar-tabela" role="region" aria-label="Registro de teste de restauração" tabindex="0"><table><thead><tr><th>Data</th><th>Sistema</th><th>Cópia usada (data)</th><th>O que foi restaurado</th><th>Destino isolado</th><th>Tempo até validar</th><th>Resultado</th><th>Responsável</th><th>Próximo teste</th></tr></thead><tbody><tr><td>02/12/2026</td><td><code>srv-arq01</code></td><td>01/12/2026, 22h</td><td>Pasta Financeiro/2026</td><td><code>srv-teste01</code></td><td>18 min</td><td>OK: arquivos abriram</td><td>Infraestrutura</td><td>02/03/2027</td></tr><tr><td>03/12/2026</td><td><code>srv-erp01</code></td><td>02/12/2026, 23h</td><td>Banco do ERP</td><td><code>srv-teste01</code></td><td>42 min</td><td>Falhou: cópia incompleta. Corrigida a tarefa de backup</td><td>Infraestrutura</td><td>04/12/2026 (repetir)</td></tr><tr><td>04/12/2026</td><td><code>srv-erp01</code></td><td>03/12/2026, 23h</td><td>Banco do ERP</td><td><code>srv-teste01</code></td><td>39 min</td><td>OK: o ERP de teste abriu a base</td><td>Infraestrutura</td><td>04/03/2027</td></tr></tbody></table></div>
+      <p>Uma linha com "Falhou" não é vergonha. É exatamente o que o teste existe para mostrar, antes do dia em que você precisa da cópia. O passo a passo do teste está no <a href="/inventario-ti/?utm_source=site&amp;utm_medium=politica-de-backup&amp;utm_campaign=guia-politica-backup">roteiro de teste de restauração da planilha de inventário</a>.</p>
+      <h2>Erros comuns</h2>
+      <ol><li><strong>Política só no papel.</strong> Ninguém confere se os backups rodaram. Coloque a verificação na rotina diária de alguém.</li><li><strong>Todas as cópias no mesmo lugar.</strong> Um ataque ou um incêndio leva tudo. É por isso que existe a cópia fora do local.</li><li><strong>Nunca restaurar.</strong> O backup "deu certo" no aviso, mas a cópia não abre. Só o teste mostra.</li><li><strong>Esquecer sistema novo.</strong> O servidor entrou em produção e nunca foi para a tabela.</li></ol>
+      <div class="chamada"><p><strong>Quer praticar em casa?</strong> O laboratório 5 da lista é backup e restauração testada. Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=politica-de-backup&amp;utm_campaign=guia-politica-backup">lista dos 6 laboratórios por e-mail</a>.</p></div>
+      <p>Uma política ajuda a organizar, e backup com teste aumenta a chance de recuperar, mas não garante. O teste registrado demonstra a recuperação da cópia testada, nas condições do teste. Quando um backup falhar, registre com o <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=politica-de-backup&amp;utm_campaign=guia-politica-backup">modelo de relatório de incidente</a>.</p>
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>

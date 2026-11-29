@@ -13,10 +13,11 @@
     utm_source: ['instagram', 'vivaolinux', 'brevo', 'site'],
     utm_medium: ['bio', 'dm', 'comunidade', 'email',
                  'raiz', 'labs', 'kits', 'checklist', 'inventario-ti', 'runbook', 'relatorio-incidente',
-                 'laboratorio-active-directory', 'analista-de-infraestrutura'],
+                 'laboratorio-active-directory', 'analista-de-infraestrutura', 'politica-de-backup'],
                  /* a página da oferta entra aqui no mesmo commit em que ela for publicada (publicar.sh --oferta) */
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits',
-                   'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra']
+                   'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
+                   'guia-politica-backup']
   };
   try {
     if (location.protocol !== 'https:' || location.hostname !== 'labdeinfra.github.io') return;
