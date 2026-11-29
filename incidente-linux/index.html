@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do chamado ao relatório de incidente Linux | Lab de Infra</title>
+<meta name="description" content="Um serviço Linux caiu. Você recebe as evidências, separa fato de hipótese e escreve o relatório que um analista de infraestrutura entregaria. Pré-venda: R$ 37.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Do chamado ao relatório de incidente Linux">
+<meta property="og:description" content="Guia gravado, exercício com caso fictício e modelo de relatório. Pré-venda: R$ 37, até 10/12 às 21h (Brasília).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://labdeinfra.github.io/incidente-linux/">
+<meta property="og:locale" content="pt_BR">
+<link rel="canonical" href="https://labdeinfra.github.io/incidente-linux/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .heroi .wrap { max-width: 760px; }
+  .heroi .acoes .botao { min-width: 260px; }
+  .estreito { max-width: 760px; }
+  .lista { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
+  .lista li { display: flex; gap: 12px; align-items: flex-start; background: var(--cartao); border: 1px solid var(--linha); border-radius: 12px; padding: 14px 16px; }
+  .lista svg { width: 22px; height: 22px; color: var(--verde); flex: none; margin-top: 2px; }
+  .lista.simples li { background: transparent; border: 0; padding: 6px 0; }
+  .lista.simples svg { color: var(--azul); }
+  .caixa-preco { margin-top: 28px; background: var(--cartao); border: 2px solid var(--azul); border-radius: var(--raio); padding: 22px; box-shadow: var(--sombra); }
+  .caixa-preco .preco { font-size: 40px; font-weight: bold; color: var(--azul-escuro); letter-spacing: -.02em; }
+  .caixa-preco .prazo { color: var(--suave); margin: 2px 0 18px; }
+  .caixa-preco .botao { width: 100%; }
+  .garantia p { color: var(--texto); }
+  main > section.compacta { padding: clamp(40px, 6vw, 72px) 0; }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap" data-enter>
+      <div>
+        <span class="selo">Pré-venda · R$ 37</span>
+        <h1>Do chamado ao relatório de incidente Linux</h1>
+        <p class="sub">Um serviço Linux caiu. Você recebe as evidências, separa fato de hipótese e escreve o relatório que um analista de infraestrutura entregaria.</p>
+        <div class="acoes">
+          <a class="botao botao-principal checkout" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compacta">
+    <div class="wrap estreito">
+      <h2 class="titulo-secao">O que você recebe</h2>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guia gravado, narrado, mostrando o caminho da investigação.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exercício escrito com evidências de um caso fictício.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modelo de relatório de incidente para preencher.</span></li>
+      </ul>
+
+      <h2 class="titulo-secao" style="margin-top:44px">Como funciona</h2>
+      <ul class="lista simples">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>Pedidos feitos até 10/12/2026 às 21h de Brasília recebem os materiais após a aprovação do pagamento, inclusive quando ela ocorrer depois do corte. Se aprovado até 11/12/2026, o acesso sai a partir de 11/12/2026. Se aprovado depois dessa data, o acesso sai em até 1 dia útil após a aprovação. A Kiwify envia o link ao e-mail usado na compra.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>No seu ritmo, pelo celular ou computador. Nada ao vivo.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>Não precisa instalar Linux nem acessar servidor.</span></li>
+      </ul>
+
+      <div class="caixa-preco" id="comprar">
+        <p class="preco">R$ 37</p>
+        <p class="prazo"><strong>Pré-venda: R$ 37, até 10/12 às 21h (Brasília).</strong></p>
+        <a class="botao botao-principal checkout" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
+      </div>
+
+      <div class="garantia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+        <div>
+          <strong>Garantia de 7 dias.</strong>
+          <p>Peça reembolso integral em até 7 dias corridos da liberação do material para seu pedido, pelo e-mail <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>. Você também pode usar o formulário da Kiwify em até 7 dias corridos da compra.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa compacta">
+    <div class="wrap estreito">
+      <h2 class="titulo-secao">Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>O que eu compro?</summary><p>Um guia gravado, um exercício escrito com evidências de um caso fictício e um modelo de relatório de incidente. É material de estudo. Não promete emprego nem aprovação.</p></details>
+        <details><summary>Quando recebo?</summary><p>Pedidos feitos até 10/12/2026 às 21h de Brasília recebem os materiais após a aprovação do pagamento, inclusive quando ela ocorrer depois do corte. Se aprovado até 11/12/2026, o acesso sai a partir de 11/12/2026. Se aprovado depois dessa data, o acesso sai em até 1 dia útil após a aprovação. A Kiwify envia o link ao e-mail usado na compra.</p></details>
+        <details><summary>Meu pagamento foi aprovado depois das 21h de 10/12. E agora?</summary><p>Se o pedido foi feito até 10/12/2026 às 21h de Brasília, você recebe os mesmos materiais. Se aprovado depois de 11/12/2026, o acesso sai em até 1 dia útil após a aprovação.</p></details>
+        <details><summary>Preciso de Linux, de um servidor ou de aparecer ao vivo?</summary><p>Não. As evidências vêm prontas no exercício, tudo é gravado e escrito, e basta um celular ou computador.</p></details>
+        <details><summary>Como funciona a garantia?</summary><p>Peça reembolso integral em até 7 dias corridos da liberação do material para seu pedido, pelo e-mail <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>. Você também pode usar o formulário da Kiwify em até 7 dias corridos da compra.</p></details>
+        <details><summary>Até quando posso comprar?</summary><p>Até 10/12/2026 às 21h, horário de Brasília. Depois disso, o link de compra fecha.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Dúvidas: <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a> (resposta em até 1 dia útil) · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script>
+  (function () {
+    // ÚNICO lugar do link de compra usado pelo script (os botões têm o mesmo link para quem navega sem JavaScript).
+    var CHECKOUT = 'https://pay.kiwify.com.br/QD2A2Ru';
+    // Repassa ao checkout os parâmetros da visita (UTM e afiliado da Kiwify), como em /kits/.
+    var q = new URLSearchParams(location.search);
+    if (!q.has('utm_source')) { q.set('utm_source', 'site'); q.set('utm_medium', 'incidente-linux'); q.set('utm_campaign', 'oferta-p13'); }
+    document.querySelectorAll('a.checkout').forEach(function (a) {
+      if (!/^https:\/\//.test(CHECKOUT)) { a.setAttribute('href', CHECKOUT); return; }
+      var u = new URL(CHECKOUT);
+      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+</script>
+<script src="/contador.js" async></script>
+</body>
+</html>
