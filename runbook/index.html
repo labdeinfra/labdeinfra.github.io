@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modelo de runbook: o que é, estrutura e exemplo de Linux | Lab de Infra</title>
+<meta name="description" content="O que é um runbook, quando usar e como estruturar. Com um exemplo completo e fictício: disco cheio em servidor de arquivos Linux.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Modelo de runbook: o que é, estrutura e um exemplo de Linux">
+<meta property="og:description" content="O que é um runbook, quando usar e como estruturar. Com um exemplo completo e fictício: disco cheio em servidor de arquivos Linux.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/runbook/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/runbook/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Modelo de runbook: o que é, estrutura e um exemplo de Linux</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Um runbook é um roteiro escrito para uma situação específica. Ele diz o que conferir, em que ordem, o que esperar de cada passo e quando parar. Quem estiver de plantão segue o mesmo caminho, sem depender de quem já resolveu da última vez.</p>
+      <h2>Runbook ou procedimento?</h2>
+      <p>Um procedimento genérico explica uma tarefa: "como criar um usuário". Um runbook responde a um gatilho: "o alerta de disco disparou, e agora?". Ele traz os comandos, o resultado esperado de cada um e o ponto em que é preciso pedir autorização.</p>
+      <p>Vale escrever um runbook quando:</p>
+      <ul><li>o problema já aconteceu mais de uma vez;</li><li>a correção tem passos que podem dar errado se feitos fora de ordem;</li><li>mais de uma pessoa pode ser acionada.</li></ul>
+      <h2>Estrutura de um runbook</h2>
+      <ol><li><strong>Objetivo.</strong> Uma frase: o que este runbook resolve.</li><li><strong>Quando acionar.</strong> O alerta, o sintoma ou o chamado que dispara.</li><li><strong>Pré-requisitos.</strong> Acessos, ferramentas e autorizações necessárias antes de começar.</li><li><strong>Passo a passo.</strong> Cada passo com o comando e o resultado esperado. Primeiro o que só lê; depois o que muda algo.</li><li><strong>Como desfazer.</strong> O que fazer se um passo der errado.</li><li><strong>Quem avisar.</strong> Quem precisa saber, e em que momento.</li><li><strong>Histórico de revisão.</strong> Data, quem revisou e o que mudou.</li></ol>
+      <div class="chamada"><p><strong>Antes de seguir:</strong> receba grátis o <a href="/checklist/?utm_source=site&amp;utm_medium=runbook">Checklist de Saúde da Infraestrutura</a> por e-mail. São 20 perguntas, com preenchimento estimado em 10 minutos.</p></div>
+      <h2>Runbook exemplo: disco cheio em servidor de arquivos Linux</h2>
+      <p>Caso fictício. Servidor <code>srv-arq01.empresa-exemplo.local</code> (192.168.10.10), com as pastas compartilhadas em <code>/srv/arquivos</code>.</p>
+      <p><strong>Objetivo:</strong> liberar espaço em <code>/srv/arquivos</code> sem apagar dado de trabalho.</p>
+      <p><strong>Quando acionar:</strong> alerta de uso acima de 90% em <code>/srv/arquivos</code>, ou chamado de "não consigo salvar na pasta da rede".</p>
+      <p><strong>Pré-requisitos:</strong> acesso SSH autorizado. Tenha ferramentas GNU, <code>findmnt</code> e <code>lsof</code>. Use privilégios só onde forem necessários. Veja o roteiro de teste de restauração na <a href="/inventario-ti/">página de inventário de TI</a>.</p>
+      <p><strong>Passo a passo:</strong></p>
+      <ol><li><p><strong>Confirme o uso.</strong></p><pre class="cmd"><code>df -h /srv/arquivos</code></pre><p>Confira o ponto de montagem, <code>Use%</code> e <code>Avail</code>. Acima de 90% confirma o critério deste alerta.</p></li><li><p><strong>Confira os inodes.</strong></p><pre class="cmd"><code>df -i /srv/arquivos</code></pre><p>Confira <code>IUse%</code> e <code>IFree</code>. Próximo de 100% pede investigação. <code>IFree</code> em zero indica esgotamento de inodes nos sistemas que os contabilizam.</p></li><li><p><strong>Veja quais pastas mais ocupam.</strong></p><pre class="cmd"><code>sudo du -xh --max-depth=1 /srv/arquivos | sort -h | tail -n 15</code></pre><p>O <code>du</code> mostra o total do diretório e suas subpastas imediatas no mesmo sistema de arquivos. Use as maiores subpastas para seguir a triagem. Se houver erro de leitura, trate a lista como parcial.</p></li><li><p><strong>Liste os arquivos grandes.</strong></p><pre class="cmd"><code>sudo find /srv/arquivos -xdev -type f -size +1G -printf '%s\t%TY-%Tm-%Td\t%p\n' | sort -n | tail -n 20</code></pre><p>O <code>find</code> mostra tamanho lógico acima de 1 GiB, data de modificação e caminho. Confira o espaço efetivamente ocupado com <code>du -h -- CAMINHO</code>. Se houver erro de leitura, trate a lista como parcial.</p></li><li><p><strong>Procure arquivo apagado que ainda ocupa espaço.</strong></p><pre class="cmd"><code>ponto=$(findmnt -n -o TARGET -T /srv/arquivos) &amp;&amp; sudo lsof -a +L1 "$ponto"</code></pre><p>Sem linhas ou avisos, nenhum arquivo apagado ainda aberto foi encontrado naquela montagem. Se houver resultado, identifique o processo. Combine como fechar a última referência aberta e meça o espaço de novo. Qualquer intervenção no serviço pede autorização.</p></li><li><p><strong>Liste os candidatos à limpeza, confira e remova um a um.</strong> Exemplo: uma pasta temporária.</p><pre class="cmd"><code>sudo find /srv/arquivos/temp -xdev -type f -mtime +29 -ls</code></pre><p>Liste candidatos com pelo menos 30 períodos completos de 24 horas desde a última modificação. Confirme retenção, backup restaurável e autorização. Em área sem alterações concorrentes, confira cada arquivo novamente e remova só os aprovados, um a um:</p><pre class="cmd"><code>sudo rm -i -- '/srv/arquivos/temp/NOME-DO-ARQUIVO'</code></pre><p>Pare se houver mudança ou dúvida.</p></li><li><p><strong>Valide.</strong></p><p>Repita <code>df -h</code> e <code>df -i</code>. Compare com as medidas iniciais e a meta do ambiente. Peça a uma pessoa autorizada para salvar e reabrir um arquivo de teste na pasta afetada. Se falhar ou o uso seguir alto, mantenha o chamado aberto.</p></li></ol>
+      <p><strong>Como desfazer:</strong> remoção não tem "desfazer". Se precisar recuperar, restaure o arquivo necessário em local separado e valide antes de devolver.</p>
+      <p><strong>Quem avisar:</strong> o responsável pelo servidor ao começar. A área dona da pasta antes do passo 6. Os usuários, se o compartilhamento ficou indisponível.</p>
+      <p><strong>Histórico de revisão:</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="Histórico de revisão" tabindex="0"><table><thead><tr><th>Data</th><th>Quem</th><th>O que mudou</th></tr></thead><tbody><tr><td>29/11/2026</td><td>Infraestrutura</td><td>Primeira versão</td></tr></tbody></table></div>
+      <h2>Dicas para escrever o seu primeiro runbook</h2>
+      <ul><li>Escreva logo depois de resolver o problema, enquanto lembra dos detalhes.</li><li>Teste o runbook com outra pessoa seguindo só o texto.</li><li>Coloque a data de revisão e releia a cada mudança no servidor.</li><li>Nunca escreva senhas no runbook. Indique onde elas estão guardadas.</li></ul>
+      <h2>Quer modelos prontos?</h2>
+      <p>O <strong>Kit de Documentação de Infraestrutura</strong> (R$ 197) traz um Runbook de Resposta a Incidentes em Word: identificação do incidente, severidade de S1 a S4, resposta por fase, contatos de emergência, modelo de comunicado aos usuários, linha do tempo e análise de causa raiz. É um roteiro geral de incidentes, sem comandos de Linux. Vem também uma ficha de documentação de servidor, um relatório de diagnóstico técnico, a planilha com 5 controles (inventário, IPs e VLANs, backup, entrada e saída de colaboradores e mudanças) e um guia da primeira semana. Peça reembolso pela Kiwify em até 7 dias da compra.</p>
+      <div class="acoes"><a class="botao botao-principal" href="/kits/?utm_source=site&amp;utm_medium=runbook">Ver o Kit de Documentação</a></div>
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../kits/">Kits</a><a href="../inventario-ti/">Inventário de TI</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+</body>
+</html>
