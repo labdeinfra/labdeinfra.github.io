@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planilha de inventário de TI: modelo e como preencher | Lab de Infra</title>
+<meta name="description" content="Monte sua planilha de inventário de TI: colunas certas, exemplo preenchido, erros comuns e um roteiro de 5 passos para testar a restauração do backup.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Planilha de inventário de TI: modelo e como preencher">
+<meta property="og:description" content="Monte sua planilha de inventário de TI: colunas certas, exemplo preenchido, erros comuns e um roteiro de 5 passos para testar a restauração do backup.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/inventario-ti/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/inventario-ti/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .rolar-tabela { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela.larga table { min-width: 980px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); vertical-align: top; }
+  .rolar-tabela.larga td { white-space: nowrap; }
+  .dica-rolar { font-size: 14px; color: var(--suave); }
+  .artigo code { font-family: "Courier New", monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .heroi .sub em { font-style: italic; }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Planilha de inventário de TI: modelo e como preencher</h1>
+      <p class="sub"><em>Com um roteiro curto para testar a restauração do backup.</em></p>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Quando um equipamento falha, o inventário ajuda a identificar o ativo, localizar onde está e encontrar a equipe responsável. Se essa resposta depende da memória de uma pessoa, a empresa tem um risco.</p>
+      <p>Este guia mostra como montar a sua. Você não precisa comprar nada: as colunas, o exemplo e o roteiro estão aqui.</p>
+
+      <h2>Por que fazer um inventário de equipamentos de TI</h2>
+      <ul>
+        <li><strong>Para localizar o equipamento em um chamado.</strong> Com hostname, IP e local na mesma linha, você acha o equipamento sem sair perguntando.</li>
+        <li><strong>Para acompanhar o vencimento das garantias.</strong> O servidor quebra, e só aí alguém descobre que a garantia acabou há seis meses.</li>
+        <li><strong>Para planejar compras.</strong> Dá para ver o que está velho, o que está em estoque e o que já foi descartado.</li>
+        <li><strong>Para a saída de um colaborador.</strong> Você sabe qual notebook ele recebeu e confere se voltou.</li>
+      </ul>
+
+      <h2>Quais colunas ter no modelo</h2>
+      <p>Comece com poucas colunas e preencha todas. Uma planilha com 30 colunas pela metade ajuda menos que uma com 12 completas.</p>
+      <div class="rolar-tabela" role="region" aria-label="Colunas do modelo de inventário" tabindex="0">
+        <table>
+          <thead><tr><th>Coluna</th><th>Por que ela existe</th></tr></thead>
+          <tbody>
+            <tr><td>ID</td><td>Um código único (AT-001), que não muda nunca. Cole uma etiqueta com ele no equipamento.</td></tr>
+            <tr><td>Tipo</td><td>Servidor, switch, firewall, notebook. Use uma lista fixa para poder filtrar.</td></tr>
+            <tr><td>Fabricante e modelo</td><td>Para achar peça, driver e manual.</td></tr>
+            <tr><td>Número de série</td><td>É o que o fabricante pede para abrir chamado de garantia.</td></tr>
+            <tr><td>Hostname</td><td>O nome na rede. Liga a planilha ao que aparece no monitoramento.</td></tr>
+            <tr><td>IP</td><td>Só para equipamentos com IP fixo. Para os outros, escreva "DHCP".</td></tr>
+            <tr><td>Local</td><td>Sala, rack ou filial. "Matriz" não basta quando há três racks.</td></tr>
+            <tr><td>Responsável</td><td>Quem usa ou quem cuida. Uma área ou uma função, não só um nome.</td></tr>
+            <tr><td>Data de compra</td><td>Mostra a idade do parque.</td></tr>
+            <tr><td>Garantia até</td><td>A coluna que mais evita susto.</td></tr>
+            <tr><td>Status</td><td>Em uso, em estoque, em manutenção ou descartado.</td></tr>
+            <tr><td>Observações</td><td>O que não cabe nas outras colunas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Exemplo preenchido</h2>
+      <p>Exemplo fictício resumido, com parte das colunas.</p>
+      <div class="rolar-tabela larga" role="region" aria-label="Exemplo de inventário preenchido" tabindex="0">
+        <table>
+          <thead><tr><th>ID</th><th>Tipo</th><th>Modelo</th><th>Hostname</th><th>IP</th><th>Local</th><th>Responsável</th><th>Garantia até</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>AT-001</td><td>Servidor</td><td>Servidor rack 1U</td><td>srv-arq01.empresa-exemplo.local</td><td>192.168.10.10</td><td>Rack 1, Matriz</td><td>Infraestrutura</td><td>15/03/2027</td><td>Em uso</td></tr>
+            <tr><td>AT-002</td><td>Firewall</td><td>Firewall de borda</td><td>fw-borda01.empresa-exemplo.local</td><td>192.168.10.1</td><td>Rack 1, Matriz</td><td>Infraestrutura</td><td>10/01/2027</td><td>Em uso</td></tr>
+            <tr><td>AT-003</td><td>Switch</td><td>Switch 48 portas</td><td>sw-core01.empresa-exemplo.local</td><td>192.168.10.2</td><td>Rack 1, Matriz</td><td>Infraestrutura</td><td>20/08/2028</td><td>Em uso</td></tr>
+            <tr><td>AT-004</td><td>Access point</td><td>AP de teto</td><td>ap-recepcao.empresa-exemplo.local</td><td>192.168.10.21</td><td>Recepção</td><td>Infraestrutura</td><td>05/02/2027</td><td>Em uso</td></tr>
+            <tr><td>AT-005</td><td>Notebook</td><td>Notebook 14"</td><td>nb-fin-03.empresa-exemplo.local</td><td>DHCP</td><td>Financeiro</td><td>Financeiro</td><td>30/11/2026</td><td>Em uso</td></tr>
+            <tr><td>AT-006</td><td>Impressora</td><td>Multifuncional laser</td><td>imp-adm01.empresa-exemplo.local</td><td>192.168.10.40</td><td>Administrativo</td><td>Administrativo</td><td>12/06/2026</td><td>Em manutenção</td></tr>
+            <tr><td>AT-007</td><td>Nobreak</td><td>Nobreak 3 kVA</td><td>—</td><td>—</td><td>Rack 1, Matriz</td><td>Infraestrutura</td><td>18/09/2027</td><td>Em uso</td></tr>
+            <tr><td>AT-008</td><td>Notebook</td><td>Notebook 14"</td><td>—</td><td>—</td><td>Almoxarifado de TI</td><td>Infraestrutura</td><td>22/04/2028</td><td>Em estoque</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Em 29/11/2026, a garantia da impressora AT-006 já venceu. A do notebook AT-005 vence em 30/11/2026. Se a garantia da primeira linha estiver em H2, use <code>=SE(H2="";"";H2-HOJE())</code> em outra coluna. Um resultado negativo indica garantia vencida.</p>
+
+      <div class="chamada">
+        <p><strong>Antes de seguir:</strong> receba grátis o <a href="/checklist/?utm_source=site&amp;utm_medium=inventario-ti">Checklist de Saúde da Infraestrutura</a> por e-mail. São 20 perguntas, com preenchimento estimado em 10 minutos.</p>
+      </div>
+
+      <h2>Erros comuns no inventário</h2>
+      <ol>
+        <li><strong>Preencher uma vez e esquecer.</strong> Inventário vale o quanto está atualizado. Revise uma vez por mês e sempre que algo entrar ou sair.</li>
+        <li><strong>Usar o nome da pessoa como ID.</strong> A pessoa muda de setor, e a planilha deixa de bater.</li>
+        <li><strong>Texto livre no tipo e no status.</strong> "Note", "notebook" e "NB" viram três tipos no filtro. Use uma lista suspensa.</li>
+        <li><strong>Esquecer o que não tem IP.</strong> Nobreak, rack e equipamento em estoque também custam e quebram.</li>
+        <li><strong>Guardar a planilha só no computador de quem fez.</strong> Guarde a planilha num local com acesso restrito à equipe e histórico de versões.</li>
+      </ol>
+
+      <h2>Teste de restauração de backup em 5 passos</h2>
+      <p>O inventário diz o que existe. O backup guarda o que você espera recuperar. O teste mostra se aquela cópia pôde ser restaurada no cenário escolhido. Defina a frequência conforme a criticidade e repita após mudanças relevantes.</p>
+      <ol>
+        <li><strong>Escolha o que restaurar.</strong> Uma pasta, um banco ou uma máquina virtual de um sistema crítico. Anote o sistema e a data do backup usado.</li>
+        <li><strong>Restaure em destino isolado de produção.</strong> Nunca por cima do original. Anote o destino.</li>
+        <li><strong>Meça o tempo.</strong> Meça do início até a validação dos dados e registre o tempo observado.</li>
+        <li><strong>Confira se abre.</strong> Abra arquivos da amostra, consulte a base de teste ou valide o serviço em uma máquina isolada. Anote o que você conferiu.</li>
+        <li><strong>Registre e marque o próximo.</strong> Registre a data da cópia, o resultado, o responsável e o próximo teste. Se falhar, corrija e repita.</li>
+      </ol>
+      <p>Se o passo 4 falhar, você descobriu o problema no dia certo: antes de precisar do backup.</p>
+
+      <h2>Quer o modelo pronto?</h2>
+      <p>O <strong>Kit Essencial de Documentação de Infraestrutura</strong> (R$ 97, pagamento único) traz uma planilha com 5 controles: inventário de ativos, endereçamento IP e VLANs, matriz de backup, entrada e saída de colaboradores e controle de mudanças. O inventário sinaliza na planilha quando faltam de 0 a 90 dias ou quando a garantia venceu. A matriz sugere o próximo teste 90 dias após a data registrada e sinaliza teste sem registro ou prazo vencido. Vem com um guia de uso com o plano da primeira semana. A planilha vem em formato Excel (.xlsx), abre no LibreOffice Calc e pode ser importada no Google Planilhas. Peça reembolso pela Kiwify em até 7 dias da compra.</p>
+      <div class="acoes"><a class="botao botao-principal" href="/kits/?utm_source=site&amp;utm_medium=inventario-ti">Ver o Kit Essencial</a></div>
+
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://labdeinfra.github.io/sitemap.xml
