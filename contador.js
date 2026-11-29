@@ -4,6 +4,12 @@
    (b, 0 ou 153) e um valor aleatório que muda a cada pedido (rnd, evita cache). Valor fora da lista é descartado
    e a visita conta sem ele. Não envia título, largura da tela, outros parâmetros nem o endereço completo de origem.
    Não conta a visita se o navegador enviar Global Privacy Control ou Do Not Track.
+   Clique em botão de compra: só quando o destino é EXATAMENTE https://pay.kiwify.com.br + um dos caminhos da lista
+   CHECKOUTS (origem e caminho comparados por igualdade; parâmetros e fragmento são ignorados). Manda um evento com
+   nome fixo por produto (clique-checkout/<produto>), a marca de robô e o valor aleatório. Nada mais: sem origem,
+   sem campanha, sem o endereço do link. Link http, outro domínio, outra porta, subcaminho ou caminho fora da lista
+   não gera evento. O envio é em segundo plano (sendBeacon) e não atrasa nem impede a ida
+   ao checkout. As mesmas regras valem: sem cookies e nada com GPC ou Do Not Track.
    O endereço do contador e a lista de campanhas ficam SÓ aqui. Avaliação: docs/privacidade-contador-legitimo-interesse.md */
 (function () {
   var ENDERECO = 'https://labdeinfra.goatcounter.com/count';
@@ -19,6 +25,34 @@
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede']
   };
+  /* LISTA FECHADA dos botões de compra: caminho exato do checkout na Kiwify -> nome fixo do evento.
+     Produto novo: acrescente aqui. O objeto não tem protótipo, para "/toString" e parecidos não passarem. */
+  var ORIGEM_CHECKOUT = 'https://pay.kiwify.com.br';
+  var CHECKOUTS = Object.create(null);
+  CHECKOUTS['/QD2A2Ru'] = 'p13';
+  CHECKOUTS['/SqroGPv'] = 'kit-completo';
+  CHECKOUTS['/YENBxM9'] = 'kit-essencial';
+  CHECKOUTS['/1CUsKJH'] = 'prompts';
+  function enviar(dados) {
+    dados.b = navigator.webdriver ? 153 : 0;
+    dados.rnd = Math.random().toString(36).slice(2, 7);
+    var partes = [];
+    for (var k in dados) if (dados[k] !== '') partes.push(k + '=' + encodeURIComponent(dados[k]));
+    var url = ENDERECO + '?' + partes.join('&');
+    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url;
+  }
+  function clique(ev) {
+    try {
+      if (ev.type === 'auxclick' && ev.button !== 1) return;  // só o botão do meio (abrir em outra aba)
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a) return;
+      var destino = new URL(a.href, location.href);  // origem = protocolo + domínio + porta
+      if (destino.origin !== ORIGEM_CHECKOUT || destino.username || destino.password) return;
+      if (!Object.prototype.hasOwnProperty.call(CHECKOUTS, destino.pathname)) return;
+      var produto = CHECKOUTS[destino.pathname];
+      if (typeof produto === 'string') enviar({ p: 'clique-checkout/' + produto, e: 'true' });
+    } catch (e) { /* o contador nunca pode atrapalhar o clique */ }
+  }
   try {
     if (location.protocol !== 'https:' || location.hostname !== 'labdeinfra.github.io') return;
     if (document.visibilityState === 'prerender' || window.top !== window.self) return;
@@ -33,11 +67,9 @@
       var r = new URL(document.referrer);
       if (r.protocol === 'https:' || r.protocol === 'http:') origem = r.origin;
     }
-    var dados = { p: location.pathname || '/', r: origem, q: q.length ? '?' + q.join('&') : '',
-                  b: navigator.webdriver ? 153 : 0, rnd: Math.random().toString(36).slice(2, 7) };
-    var partes = [];
-    for (var k in dados) if (dados[k] !== '') partes.push(k + '=' + encodeURIComponent(dados[k]));
-    var url = ENDERECO + '?' + partes.join('&');
-    if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url;
+    enviar({ p: location.pathname || '/', r: origem, q: q.length ? '?' + q.join('&') : '' });
+    // Só escuta o clique; não chama preventDefault nem espera resposta.
+    document.addEventListener('click', clique, true);
+    document.addEventListener('auxclick', clique, true);
   } catch (e) { /* o contador nunca pode quebrar a página */ }
 })();
