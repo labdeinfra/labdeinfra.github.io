@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentação de rede: modelo e exemplo preenchido | Lab de Infra</title>
+<meta name="description" content="Modelo de documentação de rede com tabela de VLANs e IPs, exemplo preenchido, o que conferir a cada mudança e comandos de coleta em Windows e Linux.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Documentação de rede: modelo e exemplo preenchido">
+<meta property="og:description" content="Modelo de documentação de rede com tabela de VLANs e IPs, exemplo preenchido, o que conferir a cada mudança e comandos de coleta em Windows e Linux.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/documentacao-de-rede/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/documentacao-de-rede/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .rolar-tabela code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 90px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Documentação de rede: modelo e exemplo preenchido",
+  "mainEntityOfPage": "https://labdeinfra.github.io/documentacao-de-rede/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Documentação de rede: modelo e exemplo preenchido"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Documentação de rede: modelo e exemplo preenchido</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>"Qual é o gateway da rede das impressoras?" Se a resposta depende de alguém lembrar, a rede não está documentada. A documentação de rede é uma tabela simples: cada rede, para que serve, quais endereços usa e quem autoriza mudar. Esta página traz o modelo, um exemplo preenchido e o que conferir a cada mudança.</p>
+      <h2>O que registrar</h2>
+      <ul><li><strong>Cada rede (VLAN):</strong> número, nome, faixa de IP e finalidade.</li><li><strong>Gateway</strong> de cada rede.</li><li><strong>DHCP:</strong> se existe e qual é a faixa entregue. Endereços fixos ficam fora dela.</li><li><strong>DNS</strong> que cada rede usa.</li><li><strong>Links:</strong> internet, links entre prédios e a porta do switch onde cada rede chega.</li><li><strong>Quem autoriza mudança</strong> e onde a mudança fica registrada.</li><li><strong>Data da última revisão.</strong> Documento sem data perde a confiança do time.</li></ul>
+      <h2>Exemplo preenchido</h2>
+      <p>Caso fictício: <strong>Empresa Exemplo Ltda.</strong>, matriz com 25 computadores, domínio <code>empresa-exemplo.local</code>. A faixa 192.168.10.0/24 foi dividida em redes menores, uma por VLAN.</p>
+      <p><strong>Tabela de VLANs e IPs</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="Tabela de VLANs e IPs" tabindex="0"><table><thead><tr><th>VLAN</th><th>Nome</th><th>Rede</th><th>Faixa útil</th><th>Broadcast</th><th>Gateway</th><th>DHCP</th><th>DNS</th><th>Finalidade</th></tr></thead><tbody><tr><td>10</td><td>SERVIDORES</td><td>192.168.10.0/26</td><td>.1 a .62</td><td>.63</td><td>192.168.10.1</td><td>Não (IPs fixos)</td><td>192.168.10.5</td><td><code>dc01</code> (.5), <code>srv-arq01</code> (.10), <code>srv-erp01</code> (.12)</td></tr><tr><td>20</td><td>USUARIOS</td><td>192.168.10.64/26</td><td>.65 a .126</td><td>.127</td><td>192.168.10.65</td><td>.80 a .120</td><td>192.168.10.5</td><td>Computadores do escritório</td></tr><tr><td>30</td><td>VISITANTES</td><td>192.168.10.128/26</td><td>.129 a .190</td><td>.191</td><td>192.168.10.129</td><td>.140 a .180</td><td>192.168.10.129</td><td>Wi-Fi de visitantes, só internet</td></tr><tr><td>40</td><td>IMPRESSORAS</td><td>192.168.10.192/27</td><td>.193 a .222</td><td>.223</td><td>192.168.10.193</td><td>Não (IPs fixos)</td><td>192.168.10.5</td><td>Impressoras e leitores</td></tr><tr><td>99</td><td>GERENCIA</td><td>192.168.10.224/27</td><td>.225 a .254</td><td>.255</td><td>192.168.10.225</td><td>Não (IPs fixos)</td><td>192.168.10.5</td><td>Switches, pontos de acesso e firewall</td></tr></tbody></table></div>
+      <p>Em cada /26 cabem 62 endereços utilizáveis, e em cada /27, 30, incluindo o gateway. Todos os gateways são interfaces do <code>fw01</code>, que roteia entre as VLANs.</p>
+      <p><strong>DNS dos visitantes:</strong> a VLAN 30 usa o próprio gateway, 192.168.10.129, como DNS. No exemplo, o <code>fw01</code> encaminha essas consultas para a internet, e uma regra do firewall bloqueia o acesso dos visitantes às VLANs internas. Por isso eles não usam o DNS do <code>dc01</code>.</p>
+      <p><strong>Equipamentos e links</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="Equipamentos e links" tabindex="0"><table><thead><tr><th>Equipamento</th><th>IP de gerência</th><th>Onde fica</th><th>Ligações</th></tr></thead><tbody><tr><td><code>fw01</code> (firewall)</td><td>192.168.10.225 (interface da VLAN 99, também usada para administração)</td><td>Rack 1, matriz</td><td>Porta WAN: link de internet do provedor A. Porta LAN: tronco com as VLANs 10, 20, 30, 40 e 99 para o <code>sw-core01</code>, com uma interface de roteamento por VLAN (.1, .65, .129, .193 e .225)</td></tr><tr><td><code>sw-core01</code> (switch)</td><td>192.168.10.226</td><td>Rack 1, matriz</td><td>Porta 48: tronco para o <code>fw01</code>. Portas 1 a 8: VLAN 10. Portas 9 a 40: VLAN 20. Porta 41: tronco para o <code>ap-recepcao</code>. Portas 42 a 44: VLAN 40, impressoras</td></tr><tr><td><code>ap-recepcao</code> (ponto de acesso)</td><td>192.168.10.230</td><td>Recepção</td><td>Porta 41 do <code>sw-core01</code>, tronco com as VLANs 20, 30 e 99, todas com marcação de VLAN. A gerência do ponto de acesso vai pela VLAN 99. O detalhe de configuração depende do modelo do ponto de acesso e do switch</td></tr></tbody></table></div>
+      <p><strong>Mudanças:</strong> quem autoriza é a gestão de TI; toda mudança vai para o registro de mudanças antes de ser feita. Última revisão: 01/12/2026, pela equipe de Infraestrutura.</p>
+      <h2>Modelo em branco</h2>
+      <p>Copie e preencha uma linha por rede.</p>
+      <div class="rolar-tabela" role="region" aria-label="Modelo em branco" tabindex="0"><table><thead><tr><th>VLAN</th><th>Nome</th><th>Rede (CIDR)</th><th>Faixa útil</th><th>Broadcast</th><th>Gateway</th><th>DHCP (início a fim)</th><th>DNS</th><th>Finalidade</th><th>Portas do switch</th><th>Observações</th></tr></thead><tbody><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table></div>
+      <p>Quem autoriza mudança: __________ · Onde a mudança é registrada: __________ · Última revisão: ____/____/______</p>
+      <h2>O que conferir a cada mudança</h2>
+      <ol><li><strong>A faixa nova não se sobrepõe a outra</strong> da tabela.</li><li><strong>O DHCP não entrega um IP que já é fixo.</strong> Os fixos ficam fora da faixa do DHCP.</li><li><strong>O gateway e o DNS</strong> da rede nova estão na tabela e respondem.</li><li><strong>A porta do switch</strong> está registrada, com a VLAN certa.</li><li><strong>A regra do firewall</strong> entre a rede nova e as outras está escrita: o que passa e o que não passa.</li><li><strong>A mudança está no registro de mudanças</strong>, com quem autorizou e como voltar atrás.</li><li><strong>A data de revisão</strong> da tabela foi atualizada.</li></ol>
+      <div class="chamada"><p><strong>Quer praticar em casa?</strong> O laboratório 4 da lista é VLANs: servidores e usuários separados, só o necessário liberado. Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=documentacao-de-rede&amp;utm_campaign=guia-documentacao-rede">lista dos 6 laboratórios por e-mail</a>.</p></div>
+      <h2>Comandos para coletar o que já existe</h2>
+      <p>Comece pelo que as máquinas já sabem. Estes comandos só consultam a configuração.</p>
+      <p><strong>No Windows (PowerShell)</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="No Windows (PowerShell)" tabindex="0"><table><thead><tr><th>Comando</th><th>O que mostra</th></tr></thead><tbody><tr><td><code>ipconfig /all</code></td><td>A configuração TCP/IP completa de todos os adaptadores</td></tr><tr><td><code>Get-NetIPConfiguration -Detailed</code></td><td>As interfaces conectadas não virtuais (por padrão), com IPs, servidores DNS e dados extras como o estado do DHCP</td></tr><tr><td><code>Get-NetRoute -AddressFamily IPv4</code></td><td>A tabela de rotas IPv4</td></tr><tr><td><code>Get-DnsClientServerAddress -AddressFamily IPv4</code></td><td>Os servidores DNS de cada interface</td></tr><tr><td><code>Get-DhcpServerv4Scope</code></td><td>Os escopos IPv4 do DHCP, quando o módulo <code>DhcpServer</code> e um servidor DHCP do Windows estão disponíveis</td></tr></tbody></table></div>
+      <p><strong>No Linux</strong></p>
+      <div class="rolar-tabela" role="region" aria-label="No Linux" tabindex="0"><table><thead><tr><th>Comando</th><th>O que mostra</th></tr></thead><tbody><tr><td><code>ip address show</code></td><td>As interfaces e os IPs de cada uma</td></tr><tr><td><code>ip route show</code></td><td>A tabela principal de rotas: o gateway padrão e as redes conhecidas</td></tr><tr><td><code>resolvectl status</code></td><td>Os servidores DNS globais e de cada interface, com o systemd-resolved ativo</td></tr></tbody></table></div>
+      <p>Para ver o caminho até um destino, <code>tracert</code> (Windows) envia pacotes com TTL crescente: é um teste de rede, não só leitura. Para mais comandos de Linux, veja <a href="/logs-linux/?utm_source=site&amp;utm_medium=documentacao-de-rede&amp;utm_campaign=guia-documentacao-rede">onde olhar os logs no Linux</a>.</p>
+      <p>Junto com a rede, registre os equipamentos na <a href="/inventario-ti/?utm_source=site&amp;utm_medium=documentacao-de-rede&amp;utm_campaign=guia-documentacao-rede">planilha de inventário de TI</a>.</p>
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>
