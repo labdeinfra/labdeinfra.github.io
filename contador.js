@@ -22,12 +22,14 @@
                  'laboratorio-active-directory', 'analista-de-infraestrutura', 'politica-de-backup', 'logs-linux',
                  'documentacao-de-rede', 'incidente-linux',
                  'porta-em-uso-linux', 'disco-cheio-arquivo-apagado', 'inodes-linux', 'load-average-linux',
-                 'erros-boot-linux', 'timer-systemd-rodou', 'ip-route-get', 'dmesg-erros-linux'],  // incidente-linux: oferta P13, publicada em 29/11/2026
+                 'erros-boot-linux', 'timer-systemd-rodou', 'ip-route-get', 'dmesg-erros-linux',
+                 'guias'],  // incidente-linux: oferta P13, publicada em 29/11/2026
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede',
                    'guia-porta-em-uso-linux', 'guia-disco-cheio-arquivo-apagado', 'guia-inodes-linux', 'guia-load-average-linux',
-                   'guia-erros-boot-linux', 'guia-timer-systemd-rodou', 'guia-ip-route-get', 'guia-dmesg-erros-linux']
+                   'guia-erros-boot-linux', 'guia-timer-systemd-rodou', 'guia-ip-route-get', 'guia-dmesg-erros-linux',
+                   'guias']
   };
   /* LISTA FECHADA dos botões de compra: caminho exato do checkout na Kiwify -> nome fixo do evento.
      Produto novo: acrescente aqui. O objeto não tem protótipo, para "/toString" e parecidos não passarem. */
