@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permission denied ao rodar script no Linux</title>
+<meta name="description" content="Você roda o script e aparece Permission denied? Confira com ls -l a permissão de execução e com findmnt se a montagem usa noexec.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Permission denied ao rodar o script: o que conferir">
+<meta property="og:description" content="Você roda o script e aparece Permission denied? Confira com ls -l a permissão de execução e com findmnt se a montagem usa noexec.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/permission-denied-script/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/permission-denied-script/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Permission denied ao rodar o script: o que conferir",
+  "mainEntityOfPage": "https://labdeinfra.github.io/permission-denied-script/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Permission denied ao rodar o script: o que conferir"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Permission denied ao rodar o script: o que conferir</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Permission denied no Linux: você roda o script e o acesso é negado. E agora? <code>ls -l</code> e <code>findmnt</code> só consultam. Mudar permissões pede autorização.</p>
+      <p><strong>O sintoma:</strong> ao rodar o script, aparece "Permission denied".</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Veja as permissões.</strong></p><pre class="cmd"><code>ls -l backup.sh</code></pre><p>Confira se a conta que roda o script tem permissão de execução.</p></li><li><p><strong>Veja se a montagem usa <code>noexec</code>.</strong></p><pre class="cmd"><code>findmnt -n -o OPTIONS -T backup.sh</code></pre><p>A opção <code>noexec</code> impede a execução direta do arquivo nessa montagem.</p></li><li><p><strong>Peça autorização antes de mudar permissões.</strong> Se quem deve executar for o dono do arquivo, confira se falta a permissão de execução e se a montagem permite executar diretamente. Nesse caso, peça autorização antes de usar <code>chmod u+x backup.sh</code>, que adiciona a permissão só para o dono.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <pre class="cmd"><code>$ ls -l backup.sh
+-rw-r--r-- ops backup.sh
+
+$ findmnt -n -o OPTIONS -T backup.sh
+rw,noexec,...</code></pre>
+      <p>Troque backup.sh pelo seu script. Mais comandos por tipo de problema: <a href="/logs-linux/?utm_source=site&amp;utm_medium=permission-denied-script&amp;utm_campaign=guia-permission-denied-script">Logs no Linux: onde olhar e qual comando usar</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=permission-denied-script&amp;utm_campaign=guia-permission-denied-script&amp;src=busca-permission-denied">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=permission-denied-script&amp;utm_campaign=oferta-p13&amp;src=busca-permission-denied">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>

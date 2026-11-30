@@ -23,13 +23,15 @@
                  'documentacao-de-rede', 'incidente-linux',
                  'porta-em-uso-linux', 'disco-cheio-arquivo-apagado', 'inodes-linux', 'load-average-linux',
                  'erros-boot-linux', 'timer-systemd-rodou', 'ip-route-get', 'dmesg-erros-linux',
-                 'guias'],  // incidente-linux: oferta P13, publicada em 29/11/2026
+                 'guias',
+                 'vmstat-linux', 'dominio-dns-windows', 'memoria-free-linux', 'servico-nao-voltou-linux', 'hora-dominio-windows', 'permission-denied-script', 'quem-reiniciou-windows', 'qual-linux-servidor'],  // incidente-linux: oferta P13, publicada em 29/11/2026
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede',
                    'guia-porta-em-uso-linux', 'guia-disco-cheio-arquivo-apagado', 'guia-inodes-linux', 'guia-load-average-linux',
                    'guia-erros-boot-linux', 'guia-timer-systemd-rodou', 'guia-ip-route-get', 'guia-dmesg-erros-linux',
-                   'guias']
+                   'guias',
+                   'guia-vmstat-linux', 'guia-dominio-dns-windows', 'guia-memoria-free-linux', 'guia-servico-nao-voltou-linux', 'guia-hora-dominio-windows', 'guia-permission-denied-script', 'guia-quem-reiniciou-windows', 'guia-qual-linux-servidor']
   };
   /* LISTA FECHADA dos botões de compra: caminho exato do checkout na Kiwify -> nome fixo do evento.
      Produto novo: acrescente aqui. O objeto não tem protótipo, para "/toString" e parecidos não passarem. */
