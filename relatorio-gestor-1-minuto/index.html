@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatório de incidente: o topo em 1 minuto</title>
+<meta name="description" content="O gestor lê o topo do relatório de incidente em um minuto: estado agora, impacto registrado com a fonte, o que não foi medido e a próxima atualização.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="O que vai no topo do relatório que o gestor lê em 1 minuto">
+<meta property="og:description" content="O gestor lê o topo do relatório de incidente em um minuto: estado agora, impacto registrado com a fonte, o que não foi medido e a próxima atualização.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/relatorio-gestor-1-minuto/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/relatorio-gestor-1-minuto/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "O que vai no topo do relatório que o gestor lê em 1 minuto",
+  "mainEntityOfPage": "https://labdeinfra.github.io/relatorio-gestor-1-minuto/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "O que vai no topo do relatório que o gestor lê em 1 minuto"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>O que vai no topo do relatório que o gestor lê em 1 minuto</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>O gestor tem um minuto. O topo do relatório de incidente responde quatro coisas, e para por aí. O resto do texto fica para quem for investigar.</p>
+      <p><strong>O sintoma:</strong> o relatório começa pela causa, e o gestor não acha o estado de agora.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Estado agora, com a hora.</strong> No exemplo: o teste de acesso passou às 11h.</p></li><li><p><strong>Impacto registrado, com a fonte, e o que não foi medido.</strong> No exemplo: três chamados do Financeiro relataram falha de acesso. Fonte: os chamados. Outros setores, ainda não se sabe. Essa linha diz até onde você olhou.</p></li><li><p><strong>Próxima atualização, com responsável e hora.</strong> No exemplo: Suporte atualiza às 14h.</p></li></ol>
+      <p><strong>Exemplo fictício</strong></p>
+      <p>Caso inventado. Horários de Brasília. É o bloco de cima do relatório, não o relatório inteiro.</p>
+      <ul><li>Estado agora: o teste de acesso passou às 11h.</li><li>Impacto registrado: três chamados do Financeiro relataram falha de acesso. Fonte: chamados.</li><li>Não medido: outros setores.</li><li>Próxima atualização: Suporte, às 14h.</li></ul>
+      <p>Causa: em investigação. Não entra neste topo. A escrita do relatório inteiro está em <a href="/como-escrever-relatorio-incidente/?utm_source=site&amp;utm_medium=relatorio-gestor-1-minuto&amp;utm_campaign=guia-relatorio-gestor-1-minuto">como escrever</a>. O modelo com outro caso está em <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=relatorio-gestor-1-minuto&amp;utm_campaign=guia-relatorio-gestor-1-minuto">relatório de incidente</a>. A fonte de cada linha é a prova do estado e do impacto. Consultas de log e de sistema estão nos <a href="/guias/?utm_source=site&amp;utm_medium=relatorio-gestor-1-minuto&amp;utm_campaign=guia-relatorio-gestor-1-minuto">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=relatorio-gestor-1-minuto&amp;utm_campaign=guia-relatorio-gestor-1-minuto&amp;src=busca-relatorio-gestor">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-relatorio-gestor">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=relatorio-gestor-1-minuto&amp;utm_campaign=oferta-p13&amp;src=busca-relatorio-gestor">Ver a oferta</a></p><p>O guia gravado, num caso fictício, pede o que foi observado, o impacto confirmado e o que ainda não foi medido. O modelo traz esses campos e a próxima atualização para preencher, como material de estudo, sem promessa de resultado.</p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>

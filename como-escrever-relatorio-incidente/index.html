@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como escrever um relatório de incidente de TI</title>
+<meta name="description" content="Como escrever o relatório de incidente sem tratar suspeita como causa. Comece pelo topo, separe evento e coleta e deixe a causa em investigação.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Como escrever um relatório de incidente de TI">
+<meta property="og:description" content="Como escrever o relatório de incidente sem tratar suspeita como causa. Comece pelo topo, separe evento e coleta e deixe a causa em investigação.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/como-escrever-relatorio-incidente/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/como-escrever-relatorio-incidente/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Como escrever um relatório de incidente de TI",
+  "mainEntityOfPage": "https://labdeinfra.github.io/como-escrever-relatorio-incidente/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Como escrever um relatório de incidente de TI"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Como escrever um relatório de incidente de TI</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Como escrever um relatório de incidente de TI: a resposta por escrito ao "o que aconteceu?", na ordem que separa o que a prova mostra da suspeita. O modelo completo, com outro caso fictício, está na página do relatório.</p>
+      <p><strong>O sintoma:</strong> o chamado pede o relatório, e o texto sai com uma suspeita no lugar da causa.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Escreva o topo antes do resto.</strong> Estado agora, impacto registrado com a fonte, o que não foi medido e a próxima atualização. O detalhe desses quatro itens está em <a href="/relatorio-gestor-1-minuto/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente">o que o gestor lê em 1 minuto</a>.</p></li><li><p><strong>Monte a linha do tempo em seguida.</strong> Cada prova ganha a hora em que ocorreu, a hora em que foi registrada e a origem. O passo a passo está em <a href="/linha-do-tempo-incidente/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente">linha do tempo do incidente</a>.</p></li><li><p><strong>Separe o que a prova mostra do que ainda é suspeita.</strong> A causa só entra quando uma linha de evidência a confirma. Até lá, escreva "em investigação". Como fazer essa separação está em <a href="/causa-raiz-incidente/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente">causa raiz e hipótese</a>.</p></li></ol>
+      <p><strong>Exemplo fictício</strong></p>
+      <p>Caso inventado, horários de Brasília. Não é o exemplo de disco cheio da página do relatório.</p>
+      <ul><li>Topo: o teste de acesso passou às 11h. Três chamados do Financeiro relataram falha de acesso. Fonte: os chamados. Outros setores não foram medidos.</li><li>Linha do tempo: cada prova leva essas duas horas e a origem. Se a prova não disser quando ocorreu, a célula fica "não informado".</li><li>Causa: em investigação. O teste das 11h não explica a falha que os chamados relataram.</li></ul>
+      <p>O relatório descreve o sistema, não uma pessoa. O modelo com as seis seções e um exemplo preenchido está em <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente">relatório de incidente</a>. Consultas já publicadas, que podem gerar prova, estão nos <a href="/guias/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=guia-como-escrever-relatorio-incidente&amp;src=busca-como-escrever-relatorio">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-como-escrever-relatorio">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=como-escrever-relatorio-incidente&amp;utm_campaign=oferta-p13&amp;src=busca-como-escrever-relatorio">Ver a oferta</a></p><p>O guia gravado fecha o modelo num caso fictício pelo resumo, pela linha do tempo e pela causa em investigação quando a prova não confirma. O modelo traz essas partes para preencher, como material de estudo, sem promessa de resultado.</p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>
