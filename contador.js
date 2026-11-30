@@ -17,11 +17,11 @@
      ~/OpenBot/Shared/lab-de-infra/briefs/2026-11-29-links-com-campanha.md. */
   var CAMPANHAS = {
     utm_source: ['instagram', 'vivaolinux', 'brevo', 'site', 'threads', 'youtube'],
-    utm_medium: ['bio', 'dm', 'comunidade', 'email', 'post', 'shorts',
+    utm_medium: ['bio', 'dm', 'comunidade', 'email', 'post', 'shorts', 'anuncio',
                  'raiz', 'labs', 'kits', 'checklist', 'inventario-ti', 'runbook', 'relatorio-incidente',
                  'laboratorio-active-directory', 'analista-de-infraestrutura', 'politica-de-backup', 'logs-linux',
                  'documentacao-de-rede', 'incidente-linux'],  // incidente-linux: oferta P13, publicada em 29/11/2026
-    utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits',
+    utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede']
   };
