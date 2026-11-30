@@ -29,6 +29,9 @@
   .caixa-preco .botao { width: 100%; }
   .garantia p { color: var(--texto); }
   main > section.compacta { padding: clamp(40px, 6vw, 72px) 0; }
+  .amostra { margin: 16px auto 0; max-width: 320px; }
+  .amostra video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--raio); background: #0E1B2E; box-shadow: var(--sombra); }
+  .amostra-aviso { color: var(--suave); margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -62,6 +65,19 @@
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exercício escrito com evidências de um caso fictício.</span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modelo de relatório de incidente para preencher.</span></li>
       </ul>
+
+      <!-- Amostra do guia (30/11/2026). Sai junto com a oferta às 21h de 10/12/2026. -->
+      <h2 class="titulo-secao" style="margin-top:44px" id="amostra">Ouça um trecho do guia</h2>
+      <p class="amostra-aviso" id="amostra-aviso">Este é um trecho do guia gravado do laboratório, narrado com voz gerada por IA, sobre um caso fictício.</p>
+      <div class="amostra">
+        <video controls preload="none" playsinline poster="amostra-guia-capa.jpg" width="1080" height="1920" aria-label="Trecho do guia gravado, 45 segundos" aria-describedby="amostra-aviso">
+          <source src="amostra-guia.mp4" type="video/mp4">
+          Seu navegador não toca este vídeo. <a href="amostra-guia.mp4">Abra o trecho do guia</a>.
+        </video>
+      </div>
+      <div class="faq" style="margin-top:16px">
+        <details><summary>Ler a transcrição do trecho</summary><p>Um serviço Linux caiu, e o chamado chegou para você. Neste guia, a gente faz o caminho inteiro. Vamos do chamado até o relatório de incidente. O caso é todo fictício. A empresa, as pessoas e os dados foram inventados para treino. Você não precisa instalar Linux nem entrar em servidor nenhum. As evidências já estão prontas no exercício. Deixe o exercício e o modelo de relatório abertos do lado. E venha comigo.</p><p>Começa assim. Às nove e dezessete, três pessoas da expedição abrem um chamado. Elas trabalham na empresa fictícia do exercício. O portal interno mostra erro quinhentos e dois. Todos os horários do caso são de Brasília. Primeira regra de quem investiga: separe o que alguém viu do que você supõe. Guarde duas perguntas para o seu resumo. O que, de fato, foi observado? E o que ainda não foi medido? Afirme apenas o que as evidências mostram.</p></details>
+      </div>
 
       <h2 class="titulo-secao" style="margin-top:44px">Como funciona</h2>
       <ul class="lista simples">
