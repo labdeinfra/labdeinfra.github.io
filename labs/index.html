@@ -20,6 +20,7 @@
   .heroi .wrap { align-items: start; }
   .caixa-form { background: var(--cartao); color: var(--texto); border-radius: var(--raio); padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
   .caixa-form h2 { font-size: 20px; color: var(--azul); }
+  .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 6px 0 14px; }
   .folha { position: relative; max-width: 460px; margin: 0 auto; }
   .folha img { border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.35); background: #fff; }
   .blocos { display: grid; gap: 12px; margin-top: 28px; }
@@ -46,7 +47,8 @@
         <h1>Os 6 laboratórios que todo analista de infra deveria ter feito</h1>
         <p class="sub">AD, DNS e DHCP, firewall, VLANs, backup e monitoramento: o que montar em casa, como provar no portfólio e como quebrar e consertar.</p>
         <div class="caixa-form">
-          <h2>Receba a lista no seu e-mail</h2>
+          <h2>Receba o PDF grátis por e-mail</h2>
+          <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
           <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
             <label for="NOME">Nome</label>
             <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
@@ -71,6 +73,7 @@
     <div class="wrap">
       <h2 class="titulo-secao">Os 6 laboratórios da lista</h2>
       <p class="intro">Na ordem certa: cada um usa o anterior. Cerca de 19 horas no total, num PC com 16 GB de RAM.</p>
+      <p class="intro" style="font-size:16px">Exemplo do que o PDF traz no laboratório 2. Monte: escopo DHCP de 10.0.10.100 a 10.0.10.200, uma reserva e zona reversa no DNS. Prove: o cliente pegando IP sozinho e o &quot;nslookup dc01&quot; resolvendo. Quebre e conserte: pare o serviço DNS e anote o sintoma, &quot;tem rede, mas a internet não abre&quot;.</p>
       <div class="blocos">
         <div class="bloco"><strong>1. Active Directory</strong><span>Domínio, OUs, usuários e GPO. Cerca de 4 h.</span></div>
         <div class="bloco"><strong>2. DNS e DHCP</strong><span>Escopo, reserva e zona reversa. Cerca de 2 h.</span></div>
