@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;No space left on device&quot; com espaço livre no Linux: olhe os inodes</title>
+<meta name="description" content="&quot;No space left on device&quot; com espaço livre no disco? Veja os inodes com df -i e compare as subpastas com du --inodes.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Espaço livre, mas não dá para criar arquivos: olhe os inodes">
+<meta property="og:description" content="&quot;No space left on device&quot; com espaço livre no disco? Veja os inodes com df -i e compare as subpastas com du --inodes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/inodes-linux/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/inodes-linux/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Espaço livre, mas não dá para criar arquivos: olhe os inodes",
+  "mainEntityOfPage": "https://labdeinfra.github.io/inodes-linux/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Espaço livre, mas não dá para criar arquivos: olhe os inodes"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Espaço livre, mas não dá para criar arquivos: olhe os inodes</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>"No space left on device", e o <code>df -h</code> mostra espaço livre. Quando o disco tem espaço, mas não dá para criar arquivos, olhe os inodes. Os comandos abaixo só consultam.</p>
+      <p><strong>O sintoma:</strong> o disco tem espaço livre, mas você não consegue criar arquivos.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Entenda o motivo.</strong> Arquivos e diretórios usam inodes. Muitos arquivos pequenos podem esgotar os inodes antes do espaço.</p></li><li><p><strong>Veja o uso de inodes do sistema de arquivos.</strong></p><pre class="cmd"><code>df -i /srv</code></pre><p>Ele mostra IUse% e IFree. IFree em zero indica esgotamento de inodes nos sistemas que os contabilizam.</p></li><li><p><strong>Compare o uso de inodes das subpastas.</strong></p><pre class="cmd"><code>sudo du --inodes -x -d1 /srv | sort -n</code></pre><p>Ignore a linha de /srv, que é o total. Confirme com o responsável antes de apagar.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <pre class="cmd"><code>$ df -h /srv
+Use%: 41%
+
+$ df -i /srv
+IUse%: 100%   IFree: 0</code></pre>
+      <p>Troque /srv pelo caminho afetado. O passo a passo completo de disco cheio está no <a href="/runbook/?utm_source=site&amp;utm_medium=inodes-linux&amp;utm_campaign=guia-inodes-linux">modelo de runbook</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=inodes-linux&amp;utm_campaign=guia-inodes-linux&amp;src=busca-inodes">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=inodes-linux&amp;utm_campaign=oferta-p13&amp;src=busca-inodes">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="/contador.js" async></script>
+</body>
+</html>

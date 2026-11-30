@@ -20,10 +20,12 @@
     utm_medium: ['bio', 'dm', 'comunidade', 'email', 'post', 'shorts', 'anuncio', 'faixa',
                  'raiz', 'labs', 'kits', 'checklist', 'inventario-ti', 'runbook', 'relatorio-incidente',
                  'laboratorio-active-directory', 'analista-de-infraestrutura', 'politica-de-backup', 'logs-linux',
-                 'documentacao-de-rede', 'incidente-linux'],  // incidente-linux: oferta P13, publicada em 29/11/2026
+                 'documentacao-de-rede', 'incidente-linux',
+                 'porta-em-uso-linux', 'disco-cheio-arquivo-apagado', 'inodes-linux', 'load-average-linux'],  // incidente-linux: oferta P13, publicada em 29/11/2026
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
-                   'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede']
+                   'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede',
+                   'guia-porta-em-uso-linux', 'guia-disco-cheio-arquivo-apagado', 'guia-inodes-linux', 'guia-load-average-linux']
   };
   /* LISTA FECHADA dos botões de compra: caminho exato do checkout na Kiwify -> nome fixo do evento.
      Produto novo: acrescente aqui. O objeto não tem protótipo, para "/toString" e parecidos não passarem. */
