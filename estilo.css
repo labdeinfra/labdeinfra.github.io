@@ -208,6 +208,7 @@ a.cartao:hover { transform: translateY(-2px); box-shadow: var(--sombra-alta); }
 .oculto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .legal { font-size: 13px; color: var(--suave); margin-top: 12px; }
 .legal a { color: var(--suave); }
+.erro { color: #B42318; font-size: 15px; font-weight: bold; margin: 10px 0 0; }
 .sucesso { display: none; background: var(--verde-claro); color: var(--verde); border-radius: 12px; padding: 18px; font-weight: bold; }
 .form input { scroll-margin: 96px 0 40vh; }
 

@@ -10,6 +10,8 @@
    sem campanha, sem o endereço do link. Link http, outro domínio, outra porta, subcaminho ou caminho fora da lista
    não gera evento. O envio é em segundo plano (sendBeacon) e não atrasa nem impede a ida
    ao checkout. As mesmas regras valem: sem cookies e nada com GPC ou Do Not Track.
+   Inscrição na lista grátis (desde 30/11/2026): quando o form.js recebe sucesso do Brevo numa página com data-origem
+   da lista INSCRICOES, manda um evento com nome fixo (inscricao-<origem>), a marca de robô e o valor aleatório.
    O endereço do contador e a lista de campanhas ficam SÓ aqui. Avaliação: docs/privacidade-contador-legitimo-interesse.md */
 (function () {
   var ENDERECO = 'https://labdeinfra.goatcounter.com/count';
@@ -41,6 +43,29 @@
   CHECKOUTS['/SqroGPv'] = 'kit-completo';
   CHECKOUTS['/YENBxM9'] = 'kit-essencial';
   CHECKOUTS['/1CUsKJH'] = 'prompts';
+  /* LISTA FECHADA das inscrições medidas (Diretor, 30/11/2026): origem do formulário da lista grátis -> evento
+     "inscricao-<origem>". O form.js avisa (evento de página "lab:inscricao") só quando o Brevo responde sucesso.
+     O evento leva só o nome, a marca de robô e o valor aleatório: nada do formulário. Origem fora da lista não conta. */
+  var INSCRICOES = Object.create(null);
+  [
+     'busca-porta-em-uso',
+     'busca-disco-cheio-arquivo-apagado',
+     'busca-inodes',
+     'busca-load-average',
+     'busca-erros-boot',
+     'busca-timer-systemd',
+     'busca-ip-route-get',
+     'busca-dmesg-erros',
+     'busca-vmstat',
+     'busca-dominio-dns',
+     'busca-memoria-free',
+     'busca-servico-nao-voltou',
+     'busca-hora-dominio',
+     'busca-permission-denied',
+     'busca-quem-reiniciou',
+     'busca-qual-linux',
+     'guias'
+  ].forEach(function (o) { INSCRICOES[o] = 'inscricao-' + o; });
   function enviar(dados) {
     dados.b = navigator.webdriver ? 153 : 0;
     dados.rnd = Math.random().toString(36).slice(2, 7);
@@ -79,5 +104,11 @@
     // Só escuta o clique; não chama preventDefault nem espera resposta.
     document.addEventListener('click', clique, true);
     document.addEventListener('auxclick', clique, true);
+    document.addEventListener('lab:inscricao', function (ev) {
+      try {
+        var o = ev && ev.detail && ev.detail.origem;
+        if (typeof o === 'string' && Object.prototype.hasOwnProperty.call(INSCRICOES, o)) enviar({ p: INSCRICOES[o], e: 'true' });
+      } catch (e) { /* o contador nunca pode atrapalhar a inscrição */ }
+    });
   } catch (e) { /* o contador nunca pode quebrar a página */ }
 })();
