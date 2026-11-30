@@ -38,6 +38,23 @@
   </div>
 </main>
 <footer><a href="/privacidade/">Privacidade</a></footer>
+<!-- Repasse da origem da visita aos botões (Vendas, 30/11/2026). Retirar às 21h de 10/12/2026. -->
+<script>
+  (function () {
+    // Se a visita chegou com utm_source (por exemplo, o anúncio com código), os botões levam os utm_* dela no lugar
+    // dos fixos; sem parâmetro, ficam os fixos (instagram / bio / campanha de cada botão).
+    var q = new URLSearchParams(location.search);
+    if (!q.get('utm_source')) return;
+    var campos = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    document.querySelectorAll('.lista a.botao').forEach(function (a) {
+      var u = new URL(a.getAttribute('href'), location.href);
+      if (u.origin !== location.origin) return;
+      campos.forEach(function (k) { var v = q.get(k); if (v) u.searchParams.set(k, v.slice(0, 100)); });
+      a.setAttribute('href', u.pathname + u.search);
+    });
+  })();
+</script>
+<!-- Fim do repasse da origem da visita. -->
 <script src="/contador.js" async></script>
 </body>
 </html>

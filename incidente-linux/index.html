@@ -55,7 +55,7 @@
         <h1>Do chamado ao relatório de incidente Linux</h1>
         <p class="sub">Guia gravado e exercício com caso fictício para quem atende chamados de TI. Pratique separar fatos de hipóteses e escrever um relatório de incidente Linux.</p>
         <div class="acoes">
-          <a class="botao botao-principal checkout" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
+          <a class="botao botao-principal checkout" data-src="oferta-topo" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
         </div>
         <p class="heroi-nota">Link de acesso por e-mail a partir de 11/12, após a aprovação do pagamento.</p>
         <p class="heroi-nota">Você pode pedir reembolso integral por e-mail em até 7 dias corridos da liberação do material.</p>
@@ -96,7 +96,7 @@
       <div class="caixa-preco" id="comprar">
         <p class="preco">R$ 37</p>
         <p class="prazo"><strong>Pré-venda: R$ 37, até 10/12 às 21h (Brasília).</strong></p>
-        <a class="botao botao-principal checkout" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
+        <a class="botao botao-principal checkout" data-src="oferta-fim" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
       </div>
 
       <div class="garantia">
@@ -136,13 +136,34 @@
     var CHECKOUT = 'https://pay.kiwify.com.br/QD2A2Ru';
     // Repassa ao checkout os parâmetros da visita (UTM e afiliado da Kiwify), como em /kits/.
     var q = new URLSearchParams(location.search);
-    if (!q.has('utm_source')) { q.set('utm_source', 'site'); q.set('utm_medium', 'incidente-linux'); q.set('utm_campaign', 'oferta-p13'); }
+    if (!q.has('utm_source')) {
+      // Sem parâmetro: a origem vem do domínio de onde a pessoa veio (Vendas, 30/11/2026). Vale só para o link do
+      // botão; o contador não muda.
+      var o = origemPelaReferencia(document.referrer);
+      Object.keys(o).forEach(function (k) { q.set(k, o[k]); });
+      q.set('utm_campaign', 'oferta-p13');
+    }
     document.querySelectorAll('a.checkout').forEach(function (a) {
       if (!/^https:\/\//.test(CHECKOUT)) { a.setAttribute('href', CHECKOUT); return; }
       var u = new URL(CHECKOUT);
       q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      // Qual botão: src=oferta-topo ou oferta-fim. O src da visita, se existir, tem preferência.
+      if (!u.searchParams.has('src') && a.getAttribute('data-src')) u.searchParams.set('src', a.getAttribute('data-src'));
       a.href = u.toString();
     });
+    function origemPelaReferencia(ref) {
+      var h = '';
+      try { h = ref ? new URL(ref).hostname.toLowerCase() : ''; } catch (e) { h = ''; }
+      function de(d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; }
+      if (!h) return { utm_source: 'direto', utm_medium: 'nenhum' };
+      if (de('labdeinfra.github.io')) return { utm_source: 'site', utm_medium: 'incidente-linux' };
+      if (de('tabnews.com.br')) return { utm_source: 'tabnews', utm_medium: 'comunidade' };
+      if (de('vivaolinux.com.br')) return { utm_source: 'vivaolinux', utm_medium: 'comunidade' };
+      if (/(^|\.)google\.[a-z.]+$/.test(h)) return { utm_source: 'google', utm_medium: 'busca' };
+      if (de('instagram.com') || de('facebook.com')) return { utm_source: 'instagram', utm_medium: 'referencia' };
+      if (de('youtube.com') || h === 'youtu.be') return { utm_source: 'youtube', utm_medium: 'referencia' };
+      return { utm_source: 'referencia', utm_medium: 'referencia', utm_content: h.slice(0, 100) };
+    }
   })();
 </script>
 <script src="/contador.js" async></script>
