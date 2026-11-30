@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /m/
+Disallow: /arquivos/
 
 Sitemap: https://labdeinfra.github.io/sitemap.xml
