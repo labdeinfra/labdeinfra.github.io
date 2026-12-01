@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste de restauração de backup: como fazer e registrar</title>
+<meta name="description" content="Backup sem teste de restauração é aposta. Veja os 3 passos para restaurar em destino isolado, medir o tempo real e registrar a integridade.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Teste de restauração de backup em TI: como fazer e registrar com evidência">
+<meta property="og:description" content="Backup sem teste de restauração é aposta. Veja os 3 passos para restaurar em destino isolado, medir o tempo real e registrar a integridade.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/teste-restauracao-backup-ti/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/teste-restauracao-backup-ti/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Teste de restauração de backup em TI: como fazer e registrar com evidência",
+  "mainEntityOfPage": "https://labdeinfra.github.io/teste-restauracao-backup-ti/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Teste de restauração de backup em TI: como fazer e registrar com evidência"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Teste de restauração de backup em TI: como fazer e registrar com evidência</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Teste de restauração de backup: um aviso de "backup concluído" só prova que a tarefa terminou, não que a cópia abre quando você precisar. O roteiro abaixo testa uma amostra em destino isolado, mede o tempo real e gera evidência de integridade. Restaurar sempre fora da produção e com janela autorizada.</p>
+      <p><strong>O sintoma:</strong> os backups rodam todos os dias, mas ninguém sabe quanto tempo leva para restaurar nem se os arquivos restaurados abrem íntegros.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Defina amostra, cópia e destino isolado.</strong></p><p>Escolha uma amostra representativa (uma pasta crítica ou uma base de dados) e um ambiente isolado de teste — nunca restaure por cima da produção. Antes de começar, anote o sistema de origem, a data/hora da cópia escolhida e o horário exato de início (com fuso).</p></li><li><p><strong>Restaure medindo o tempo real e verifique a integridade.</strong></p><p>Execute a restauração no destino isolado contando o tempo até o dado ficar pronto para leitura (não apenas o fim da cópia do arquivo). Confira a integridade por mais de um critério: no Linux, por exemplo, compare o resumo criptográfico (<code>sha256sum</code>) com o manifesto salvo no backup (se existir) ou valide a extração (<code>tar -tzf</code>) e abra um arquivo de amostra (ou execute uma consulta simples de leitura, no caso de banco).</p></li><li><p><strong>Registre a evidência numa tabela fixa.</strong></p><p>Guarde uma linha por teste com: data do teste, sistema, data da cópia usada, amostra restaurada, destino isolado, tempo total até validar, prova de integridade (<code>sha256sum</code> ou leitura validada), resultado (<code>OK</code> ou <code>Falhou</code>), responsável e data do próximo teste. Se falhar, abra chamado para corrigir a rotina e repita o teste. O teste registrado demonstra a recuperação da cópia testada, nas condições do teste; não substitui novas verificações quando o ambiente muda.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <p>Caso inventado (<code>srv-docs02</code> restaurado no servidor isolado <code>srv-lab-restore01</code>, horário de Brasília):</p>
+      <pre class="cmd"><code># Início registrado: 01/12/2026 14:10 BRT (cópia de 30/11/2026 23:00 BRT)
+$ mkdir -p /tmp/teste-restore-2026-12
+$ tar -xzf /mnt/backup-ro/srv-docs02-2026-11-30.tar.gz -C /tmp/teste-restore-2026-12
+$ cd /tmp/teste-restore-2026-12 &amp;&amp; sha256sum -c /mnt/backup-ro/srv-docs02-2026-11-30.sha256 | tail -n 3
+contratos/2026-11/aditivo-014.pdf: OK
+contratos/2026-11/contrato-089.pdf: OK
+contratos/2026-11/planilha-prazos.xlsx: OK
+# Fim após abertura de amostra conferida: 01/12/2026 14:24 BRT (14 min)</code></pre>
+      <div class="rolar-tabela" role="region" tabindex="0"><table><thead><tr><th>Data</th><th>Sistema</th><th>Cópia usada</th><th>Destino isolado</th><th>Tempo até validar</th><th>Integridade</th><th>Resultado</th><th>Próximo teste</th></tr></thead><tbody><tr><td>01/12/2026</td><td><code>srv-docs02</code></td><td>30/11/2026 23h BRT</td><td><code>srv-lab-restore01</code> (<code>/tmp/teste-restore-2026-12</code>)</td><td>14 min</td><td><code>sha256sum -c</code> OK + PDF aberto</td><td>OK</td><td>01/03/2027</td></tr></tbody></table></div>
+      <p>O modelo completo de política 3-2-1 com outra tabela de registro está em <a href="/politica-de-backup/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=guia-teste-restauracao-backup-ti">Política de backup</a>. Quando um teste falhar e virar incidente, documente com <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=guia-teste-restauracao-backup-ti">Relatório de incidente</a> e <a href="/linha-do-tempo-incidente/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=guia-teste-restauracao-backup-ti">Linha do tempo do incidente</a>. Outros roteiros estão nos <a href="/guias/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=guia-teste-restauracao-backup-ti">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=guia-teste-restauracao-backup-ti&amp;src=busca-teste-restauracao-backup">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-teste-restauracao-backup">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <input type="hidden" name="ORIGEM" value="busca-teste-restauracao-backup">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=teste-restauracao-backup-ti&amp;utm_campaign=oferta-p13&amp;src=busca-teste-restauracao-backup">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>

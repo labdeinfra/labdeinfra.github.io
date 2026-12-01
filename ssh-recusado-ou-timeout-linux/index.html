@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSH recusado ou dando timeout no Linux: onde olhar</title>
+<meta name="description" content="Connection refused ou timed out no SSH? Separe o sintoma e confira serviço, porta no ss -tlnp, rota com ip route get e regras do firewall local.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="SSH recusado ou dando timeout no Linux: serviço, porta, rota e firewall">
+<meta property="og:description" content="Connection refused ou timed out no SSH? Separe o sintoma e confira serviço, porta no ss -tlnp, rota com ip route get e regras do firewall local.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/ssh-recusado-ou-timeout-linux/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/ssh-recusado-ou-timeout-linux/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SSH recusado ou dando timeout no Linux: serviço, porta, rota e firewall",
+  "mainEntityOfPage": "https://labdeinfra.github.io/ssh-recusado-ou-timeout-linux/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SSH recusado ou dando timeout no Linux: serviço, porta, rota e firewall"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>SSH recusado ou dando timeout no Linux: serviço, porta, rota e firewall</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Conexão SSH falhou no Linux: <code>Connection refused</code> e <code>Connection timed out</code> apontam para pontos diferentes do caminho. Os comandos abaixo só consultam. Alterar regras de firewall, trocar porta ou reiniciar o serviço SSH pede autorização e janela para não perder o acesso remoto.</p>
+      <p><strong>O sintoma:</strong> o cliente SSH devolve <code>Connection refused</code> logo em seguida ou trava até encerrar com <code>Connection timed out</code>.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Separe o sintoma e confira a rota a partir da origem.</strong></p><pre class="cmd"><code>ssh -vvv -p 22 usuario@198.51.100.20</code></pre><pre class="cmd"><code>ip route get 198.51.100.20</code></pre><p><code>Connection refused</code> indica que o pacote chegou ao destino e a porta rejeitou (serviço parado, outra porta configurada ou regra de rejeição ativa). <code>Connection timed out</code> indica que a resposta não voltou (rota errada, servidor fora do ar ou firewall descartando pacotes). O <code>ip route get</code> confirma por qual interface e gateway a origem está saindo.</p></li><li><p><strong>No servidor de destino (console local ou fora de banda), confira serviço e porta.</strong></p><p><code>systemctl is-active ssh</code> (Debian e Ubuntu) ou <code>systemctl is-active sshd</code> (RHEL, Rocky e Alma)</p><pre class="cmd"><code>sudo ss -tlnp | grep sshd</code></pre><p>O <code>ss -tlnp</code> mostra em qual endereço e porta o <code>sshd</code> está escutando (usar <code>sudo</code> para exibir o nome do processo). Se o serviço estiver ativo, mas em outra porta (por exemplo, <code>2222</code>), o teste na porta <code>22</code> devolve <code>Connection refused</code>. No Ubuntu 22.10 ou mais novo, o SSH pode subir pelo <code>ssh.socket</code>: se <code>systemctl is-active ssh</code> responder <code>inactive</code>, confira <code>systemctl is-active ssh.socket</code>. Nesse caso, o <code>ss</code> mostra o processo <code>systemd</code> na porta, e não o <code>sshd</code>; use <code>sudo ss -tlnp | grep -E 'sshd|systemd'</code>.</p></li><li><p><strong>Confira o firewall local sem alterar regras.</strong></p><p>Consulte apenas o firewall em uso no servidor:</p><p><code>sudo ufw status numbered</code> (Ubuntu/Debian com UFW)</p><p><code>sudo firewall-cmd --list-all</code> (RHEL, Rocky e Alma com firewalld)</p><p><code>sudo nft list ruleset</code> (ambientes com nftables)</p><p>Se o firewall local libera a porta e o <code>sshd</code> está escutando nela, mas o cliente ainda toma timeout, o bloqueio pode estar em um firewall ou roteador no caminho entre a origem e o servidor. Anote a hora da coleta.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <pre class="cmd"><code># Na origem (10.10.20.15)
+$ ssh -vvv -p 22 admin@198.51.100.20
+debug1: Connecting to 198.51.100.20 [198.51.100.20] port 22.
+debug1: connect to address 198.51.100.20 port 22: Connection refused
+
+# No console do servidor de destino
+$ systemctl is-active ssh
+active
+
+$ sudo ss -tlnp | grep sshd
+LISTEN 0 128 0.0.0.0:2222 0.0.0.0:* users:(("sshd",pid=1142,fd=3))</code></pre>
+      <p>Neste exemplo fictício, o serviço <code>ssh</code> está ativo, mas escuta na porta <code>2222</code>, não na <code>22</code>. Antes de liberar porta ou alterar <code>sshd_config</code>, confirme o padrão do ambiente e peça autorização.</p>
+      <p>Para investigar porta ocupada, veja <a href="/porta-em-uso-linux/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux">Porta em uso no Linux</a>. Para conferir rota de saída, veja <a href="/ip-route-get/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux">ip route get no Linux</a>. Se o serviço não subiu após reinício, veja <a href="/servico-nao-voltou-linux/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux">Serviço não voltou depois do reinício</a>. Mais comandos em <a href="/logs-linux/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux">Logs no Linux</a> e nos <a href="/guias/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=guia-ssh-recusado-ou-timeout-linux&amp;src=busca-ssh-recusado-ou-timeout">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-ssh-recusado-ou-timeout">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <input type="hidden" name="ORIGEM" value="busca-ssh-recusado-ou-timeout">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=ssh-recusado-ou-timeout-linux&amp;utm_campaign=oferta-p13&amp;src=busca-ssh-recusado-ou-timeout">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>

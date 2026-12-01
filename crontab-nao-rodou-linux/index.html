@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crontab não rodou no Linux? Veja log, PATH e permissão</title>
+<meta name="description" content="O script roda no terminal, mas falha no crontab? Confira o serviço cron, o log, o caminho absoluto, a permissão de execução e o PATH reduzido.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Crontab não rodou no Linux? Confira log, caminho, permissão e PATH">
+<meta property="og:description" content="O script roda no terminal, mas falha no crontab? Confira o serviço cron, o log, o caminho absoluto, a permissão de execução e o PATH reduzido.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/crontab-nao-rodou-linux/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/crontab-nao-rodou-linux/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Crontab não rodou no Linux? Confira log, caminho, permissão e PATH",
+  "mainEntityOfPage": "https://labdeinfra.github.io/crontab-nao-rodou-linux/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Crontab não rodou no Linux? Confira log, caminho, permissão e PATH"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Crontab não rodou no Linux? Confira log, caminho, permissão e PATH</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Crontab não rodou no Linux: o script funciona quando você chama no terminal, mas no horário agendado não entrega o resultado. Os comandos abaixo só consultam. Editar o <code>crontab</code> ou alterar permissões pede autorização.</p>
+      <p><strong>O sintoma:</strong> o horário da tarefa passou, o efeito esperado não apareceu e não há saída visível no terminal.</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Confira o serviço, a agenda e o log.</strong></p><p><code>systemctl is-active cron</code> (Debian e Ubuntu) ou <code>systemctl is-active crond</code> (RHEL, Rocky e Alma)</p><p><code>crontab -l</code> (ou <code>sudo crontab -l -u usuario</code> para conferir o agendador de outra conta)</p><p><code>journalctl -u cron --since "2 hours ago"</code> (troque <code>cron</code> por <code>crond</code> nas derivadas de RHEL)</p><p>Veja se a linha <code>CMD</code> foi disparada no horário certo ou se o serviço estava parado. Em sistemas com <code>/var/log/syslog</code> ou <code>/var/log/cron</code>, o registro também pode estar nesses arquivos.</p></li><li><p><strong>Confira caminho absoluto e permissão de execução.</strong></p><p>Verifique se a linha do <code>crontab</code> usa o caminho completo do script (por exemplo, <code>/usr/local/sbin/limpa-fila.sh</code> em vez de <code>./limpa-fila.sh</code>). Depois, cheque permissão e montagem:</p><pre class="cmd"><code>ls -l /usr/local/sbin/limpa-fila.sh</code></pre><pre class="cmd"><code>findmnt -n -o OPTIONS -T /usr/local/sbin/limpa-fila.sh</code></pre><p>Falta de permissão <code>x</code> para o usuário dono da tarefa ou montagem com <code>noexec</code> impedem a execução direta.</p></li><li><p><strong>Verifique o <code>PATH</code> e as variáveis de ambiente.</strong></p><p>O <code>cron</code> roda com um ambiente mínimo (em geral <code>PATH=/usr/bin:/bin</code>), sem carregar <code>.bashrc</code> ou <code>.profile</code>. Comandos em <code>/usr/local/bin</code> ou <code>/sbin</code> falham com <code>command not found</code> se não forem chamados pelo caminho absoluto ou se não houver <code>PATH=...</code> declarado no topo do <code>crontab</code>. Confira também a primeira linha do script (<code>#!/usr/bin/env bash</code> ou <code>#!/bin/sh</code>) e se a saída de erro está sendo descartada com <code>&gt;/dev/null 2&gt;&amp;1</code> sem arquivo de log. Anote a hora da coleta e peça autorização antes de alterar o <code>crontab</code> ou o script.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <pre class="cmd"><code>$ systemctl is-active cron
+active
+
+$ crontab -l
+0 2 * * * /usr/local/sbin/limpa-fila.sh &gt;&gt; /var/log/limpa-fila.log 2&gt;&amp;1
+
+$ journalctl -u cron --since "01:55" --until "02:05"
+Dec 01 02:00:01 srv-app01 CRON[4812]: (root) CMD (/usr/local/sbin/limpa-fila.sh &gt;&gt; /var/log/limpa-fila.log 2&gt;&amp;1)
+
+$ tail -n 2 /var/log/limpa-fila.log
+/usr/local/sbin/limpa-fila.sh: line 8: rclone: command not found</code></pre>
+      <p>Neste exemplo fictício (<code>srv-app01</code>), o <code>cron</code> disparou no horário certo (<code>02:00:01</code>), mas o script chamou <code>rclone</code> sem caminho absoluto (<code>/usr/local/bin/rclone</code>), fora do <code>PATH</code> mínimo do <code>cron</code>.</p>
+      <p>Se a tarefa usa <code>systemd</code> em vez de <code>cron</code>, veja <a href="/timer-systemd-rodou/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=guia-crontab-nao-rodou-linux">Timer do systemd: rodou ou falhou?</a>. Para permissão negada em script, veja <a href="/permission-denied-script/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=guia-crontab-nao-rodou-linux">Permission denied ao rodar script no Linux</a>. Outras consultas estão em <a href="/logs-linux/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=guia-crontab-nao-rodou-linux">Logs no Linux</a> e nos <a href="/guias/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=guia-crontab-nao-rodou-linux">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=guia-crontab-nao-rodou-linux&amp;src=busca-crontab-nao-rodou">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-crontab-nao-rodou">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <input type="hidden" name="ORIGEM" value="busca-crontab-nao-rodou">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=crontab-nao-rodou-linux&amp;utm_campaign=oferta-p13&amp;src=busca-crontab-nao-rodou">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>

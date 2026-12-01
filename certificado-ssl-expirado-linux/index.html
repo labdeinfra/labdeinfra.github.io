@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificado SSL expirado no Linux: conferir no terminal</title>
+<meta name="description" content="Erro de certificado TLS/SSL? Use openssl s_client com -servername e -showcerts para conferir validade, datas e cadeia completa pelo terminal.">
+<meta name="theme-color" content="#13263F">
+<meta property="og:title" content="Certificado SSL/TLS expirado no Linux: como conferir pelo terminal">
+<meta property="og:description" content="Erro de certificado TLS/SSL? Use openssl s_client com -servername e -showcerts para conferir validade, datas e cadeia completa pelo terminal.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://labdeinfra.github.io/certificado-ssl-expirado-linux/">
+<meta property="og:image" content="https://labdeinfra.github.io/perfil.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://labdeinfra.github.io/certificado-ssl-expirado-linux/">
+<link rel="icon" href="../perfil.png">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .artigo { max-width: 760px; }
+  .artigo h2 { font-size: clamp(24px, 3.2vw, 30px); color: var(--azul); margin: 44px 0 14px; }
+  .artigo p { margin: 0 0 14px; }
+  .artigo ul, .artigo ol { padding-left: 22px; margin: 0 0 14px; }
+  .artigo li { margin: 8px 0; }
+  .artigo li > p { margin: 6px 0; }
+  .artigo code { font-family: "Courier New", Courier, monospace; font-size: 15px; background: var(--azul-claro); padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+  pre.cmd { margin: 8px 0 10px; background: #13263F; color: #F4F6F9; border-radius: var(--raio-p); padding: 12px 14px; overflow-x: auto; white-space: pre; -webkit-overflow-scrolling: touch; scrollbar-width: thin; scrollbar-color: #FFD166 #1F3A5F; border-bottom: 3px solid #FFD166; }
+  pre.cmd::-webkit-scrollbar { height: 6px; }
+  pre.cmd::-webkit-scrollbar-thumb { background: #FFD166; border-radius: 3px; }
+  pre.cmd code { background: none; color: inherit; padding: 0; font-size: 15px; overflow-wrap: normal; white-space: pre; }
+  .rolar-tabela { overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--linha); border-radius: var(--raio-p); background: var(--cartao); }
+  .rolar-tabela table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .rolar-tabela th { background: var(--azul); color: #fff; text-align: left; padding: 10px 12px; white-space: nowrap; }
+  .rolar-tabela td { padding: 10px 12px; border-top: 1px solid var(--linha); }
+  .chamada { background: var(--azul-claro); border-left: 4px solid var(--amarelo-forte); border-radius: var(--raio-p); padding: 16px 18px; margin: 22px 0; }
+  .chamada p { margin: 0; }
+  .assinatura { color: var(--suave); margin-top: 28px; }
+  .artigo h3 { font-size: 20px; color: var(--azul); margin: 30px 0 10px; }
+  .rolar-tabela td code { white-space: nowrap; overflow-wrap: normal; }
+  .rolar-tabela td { min-width: 110px; }
+  .artigo .caixa-form { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px 18px; margin: 22px 0; }
+  .artigo .caixa-form h2 { font-size: 20px; color: var(--azul); margin: 0 0 6px; }
+  .artigo .caixa-form .por-que { font-size: 15px; color: var(--suave); margin: 0 0 6px; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Certificado SSL/TLS expirado no Linux: como conferir pelo terminal",
+  "mainEntityOfPage": "https://labdeinfra.github.io/certificado-ssl-expirado-linux/",
+  "author": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Lab de Infra",
+    "url": "https://labdeinfra.github.io/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://labdeinfra.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Certificado SSL/TLS expirado no Linux: como conferir pelo terminal"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="../"><img src="../perfil.png" alt="" width="32" height="32"><span translate="no">Lab de Infra</span></a>
+    <nav aria-label="Seções"><a href="../kits/">Kits</a></nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="heroi" style="padding:0">
+    <div class="wrap artigo" data-enter style="display:block">
+      <h1>Certificado SSL/TLS expirado no Linux: como conferir pelo terminal</h1>
+    </div>
+  </section>
+
+  <section style="padding-top:40px">
+    <div class="wrap artigo">
+      <p>Certificado SSL/TLS expirado ou com cadeia incompleta: antes ou durante um incidente, você consegue consultar exatamente o certificado que o servidor está entregando na porta <code>443</code> pelo terminal. Os comandos abaixo só consultam. Renovar o certificado ou recarregar o servidor web pede autorização.</p>
+      <p><strong>O sintoma:</strong> navegador, API ou cliente de integração acusa certificado vencido (<code>expired</code>) ou emissor não confiável (<code>unable to verify</code>).</p>
+      <p><strong>3 passos</strong></p>
+      <ol><li><p><strong>Consulte nome, emissor e datas de validade com SNI (<code>-servername</code>).</strong></p><pre class="cmd"><code>openssl s_client -servername app.empresa-exemplo.local -connect 203.0.113.10:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates</code></pre><p>O <code>-servername</code> envia o nome do host (SNI): sem ele, um IP que hospeda vários sites pode responder com o certificado padrão errado. As datas <code>notBefore</code> e <code>notAfter</code> saem em <code>GMT</code> (UTC); converta para o fuso do incidente ao registrar.</p></li><li><p><strong>Confira a cadeia completa e o código de verificação.</strong></p><pre class="cmd"><code>openssl s_client -servername app.empresa-exemplo.local -connect 203.0.113.10:443 -showcerts &lt;/dev/null</code></pre><p>Olhe o bloco <code>Certificate chain</code> (<code>0 s:</code> é o certificado do servidor; <code>1 s:</code> é a autoridade intermediária) e a linha final <code>Verify return code:</code>. O código <code>0 (ok)</code> indica que a cadeia foi validada pelas raízes confiáveis da máquina local. Códigos como <code>10 (certificate has expired)</code> ou <code>21 (unable to verify the first certificate)</code> apontam validade vencida ou intermediária faltando.</p></li><li><p><strong>Verifique vencimento próximo antes de virar incidente.</strong></p><pre class="cmd"><code>openssl s_client -servername app.empresa-exemplo.local -connect 203.0.113.10:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -checkend 604800</code></pre><p><code>604800</code> equivale a 7 dias em segundos. O comando imprime <code>Certificate will not expire</code> (código de saída <code>0</code>) se ainda estiver válido além dessa janela, ou <code>Certificate will expire</code> (código de saída <code>1</code>) se já venceu ou vence nos próximos 7 dias. Anote a hora da coleta.</p></li></ol>
+      <p><strong>Exemplo fictício, com saída resumida</strong></p>
+      <pre class="cmd"><code>$ openssl s_client -servername app.empresa-exemplo.local -connect 203.0.113.10:443 &lt;/dev/null 2&gt;/dev/null | openssl x509 -noout -subject -issuer -dates
+subject=CN = app.empresa-exemplo.local
+issuer=C = US, O = Exemplo CA, CN = Exemplo Intermediate R1
+notBefore=Sep  1 00:00:00 2026 GMT
+notAfter=Nov 30 23:59:59 2026 GMT
+
+$ openssl s_client -servername app.empresa-exemplo.local -connect 203.0.113.10:443 -showcerts &lt;/dev/null | grep "Verify return code"
+    Verify return code: 10 (certificate has expired)</code></pre>
+      <p>Neste exemplo fictício (<code>app.empresa-exemplo.local</code> em <code>203.0.113.10</code>), a consulta em <code>01/12/2026</code> confirma certificado expirado em <code>30/11/2026 23:59:59 GMT</code> (código <code>10</code>). Se o arquivo novo já existe em disco mas o servidor ainda entrega o antigo, verifique se o serviço web foi recarregado após a renovação (com autorização).</p>
+      <p>Para checar serviço e porta local, veja <a href="/porta-em-uso-linux/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=guia-certificado-ssl-expirado-linux">Porta em uso no Linux</a> e <a href="/logs-linux/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=guia-certificado-ssl-expirado-linux">Logs no Linux</a>. Para registrar o incidente com prova, veja <a href="/relatorio-incidente/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=guia-certificado-ssl-expirado-linux">Relatório de incidente</a> e os <a href="/guias/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=guia-certificado-ssl-expirado-linux">guias rápidos</a>.</p>
+      <div class="chamada"><p><strong>Quer praticar num ambiente seu?</strong> Receba grátis a <a href="/labs/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=guia-certificado-ssl-expirado-linux&amp;src=busca-certificado-ssl-expirado">lista dos 6 laboratórios de infra</a> por e-mail.</p></div>
+      <!-- Formulário da lista grátis, o mesmo da /labs/ (Diretor, 30/11/2026). Fica depois de 10/12. -->
+      <div class="caixa-form" data-origem="busca-certificado-ssl-expirado">
+        <h2>Receba o PDF grátis por e-mail</h2>
+        <p class="por-que">Em cada laboratório, veja o que montar, qual evidência guardar e o que testar.</p>
+        <form id="form" class="form" action="https://88a3ee31.sibforms.com/serve/MUIFAGkGPMioUI70es7H6OAr9LyMBRDFEu43rd1hwz6RZRJ-KMI1hYe5XX7DWuxe5vWknZAa-rY23_mBuFb9OYq4FvndzZOP6HKJjUX4l9Yfav--Ib7Q7LrIS_S13XvRsSbZhvZYWq3B0JRcXYAFsMiE173EO9hrFBOnnXT0ekW7Y5pnLSn84dQzcdF35Op6AFaI76d5_Kwp0JBKWw==" method="POST" target="envio">
+        <label for="NOME">Nome</label>
+        <input type="text" id="NOME" name="NOME" autocomplete="given-name" enterkeyhint="next" required>
+        <label for="EMAIL">E-mail</label>
+        <input type="email" id="EMAIL" name="EMAIL" autocomplete="email" inputmode="email" enterkeyhint="send" spellcheck="false" required>
+        <input type="text" name="email_address_check" value="" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="locale" value="pt">
+        <input type="hidden" name="ORIGEM" value="busca-certificado-ssl-expirado">
+        <button type="submit" class="botao botao-principal" id="botao">Quero a lista</button>
+        <p class="legal">Ao se inscrever, você recebe a lista e até 5 e-mails sobre carreira em infraestrutura em 10 dias. Depois disso, no máximo 1 e-mail por semana. Descadastre-se quando quiser, com um clique. Veja a <a href="../privacidade/">Política de Privacidade</a>.</p>
+        </form>
+        <div class="sucesso" id="ok" role="status" tabindex="-1">Quase lá! Abra seu e-mail e toque em "Confirmar meu e-mail". O PDF abre na hora. Se não achar, olhe no spam ou em Promoções.</div>
+        <iframe name="envio" id="envio" title="Envio do formulário" hidden></iframe>
+      </div>
+      <!-- Fim do formulário da lista grátis. -->
+      <!-- Fecho da oferta P13. Retirar às 21h de 10/12/2026. -->
+      <div class="chamada"><p><strong>Do chamado ao relatório de incidente Linux.</strong> Guia gravado, modelo de relatório e exercício com caso fictício e evidências para analisar. Pré-venda: R$ 37 até 10/12 às 21h de Brasília. <a href="/incidente-linux/?utm_source=site&amp;utm_medium=certificado-ssl-expirado-linux&amp;utm_campaign=oferta-p13&amp;src=busca-certificado-ssl-expirado">Ver a oferta</a></p></div>
+      <!-- Fim do fecho da oferta P13. -->
+      <p class="assinatura"><em>Lab de Infra · conteúdo de um analista de infraestrutura com 8 anos de experiência.</em></p>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <p>Lab de Infra · Exemplos sempre fictícios.</p>
+    <nav aria-label="Rodapé"><a href="../">Início</a><a href="../labs/">Lista grátis dos 6 laboratórios</a><a href="../guias/">Guias rápidos</a><a href="../kits/">Kits</a><a href="../checklist/">Checklist grátis</a><a href="../privacidade/">Privacidade</a></nav>
+  </div>
+</footer>
+<script src="../form.js"></script>
+<script src="/contador.js" async></script>
+</body>
+</html>

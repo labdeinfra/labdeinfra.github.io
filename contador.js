@@ -29,7 +29,8 @@
                  'erros-boot-linux', 'timer-systemd-rodou', 'ip-route-get', 'dmesg-erros-linux',
                  'guias',
                  'vmstat-linux', 'dominio-dns-windows', 'memoria-free-linux', 'servico-nao-voltou-linux', 'hora-dominio-windows', 'permission-denied-script', 'quem-reiniciou-windows', 'qual-linux-servidor',
-                 'como-escrever-relatorio-incidente', 'linha-do-tempo-incidente', 'causa-raiz-incidente', 'relatorio-gestor-1-minuto'],  // incidente-linux: oferta P13, publicada em 29/11/2026
+                 'como-escrever-relatorio-incidente', 'linha-do-tempo-incidente', 'causa-raiz-incidente', 'relatorio-gestor-1-minuto',
+                 'crontab-nao-rodou-linux', 'ssh-recusado-ou-timeout-linux', 'certificado-ssl-expirado-linux', 'teste-restauracao-backup-ti'],  // incidente-linux: oferta P13, publicada em 29/11/2026
     utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede',
@@ -37,7 +38,8 @@
                    'guia-erros-boot-linux', 'guia-timer-systemd-rodou', 'guia-ip-route-get', 'guia-dmesg-erros-linux',
                    'guias',
                    'guia-vmstat-linux', 'guia-dominio-dns-windows', 'guia-memoria-free-linux', 'guia-servico-nao-voltou-linux', 'guia-hora-dominio-windows', 'guia-permission-denied-script', 'guia-quem-reiniciou-windows', 'guia-qual-linux-servidor',
-                   'guia-como-escrever-relatorio-incidente', 'guia-linha-do-tempo-incidente', 'guia-causa-raiz-incidente', 'guia-relatorio-gestor-1-minuto']
+                   'guia-como-escrever-relatorio-incidente', 'guia-linha-do-tempo-incidente', 'guia-causa-raiz-incidente', 'guia-relatorio-gestor-1-minuto',
+                   'guia-crontab-nao-rodou-linux', 'guia-ssh-recusado-ou-timeout-linux', 'guia-certificado-ssl-expirado-linux', 'guia-teste-restauracao-backup-ti']
   };
   /* LISTA FECHADA dos botões de compra: caminho exato do checkout na Kiwify -> nome fixo do evento.
      Produto novo: acrescente aqui. O objeto não tem protótipo, para "/toString" e parecidos não passarem. */
@@ -71,7 +73,11 @@
      'busca-como-escrever-relatorio',
      'busca-linha-do-tempo',
      'busca-causa-raiz',
-     'busca-relatorio-gestor',
+     'busca-relatorio-gestor',,
+     'busca-crontab-nao-rodou',
+     'busca-ssh-recusado-ou-timeout',
+     'busca-certificado-ssl-expirado',
+     'busca-teste-restauracao-backup',
      'guias'
   ].forEach(function (o) { INSCRICOES[o] = 'inscricao-' + o; });
   function enviar(dados) {
