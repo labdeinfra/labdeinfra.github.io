@@ -12,6 +12,8 @@
    ao checkout. As mesmas regras valem: sem cookies e nada com GPC ou Do Not Track.
    Inscrição na lista grátis (desde 30/11/2026): quando o form.js recebe sucesso do Brevo numa página com data-origem
    da lista INSCRICOES, manda um evento com nome fixo (inscricao-<origem>), a marca de robô e o valor aleatório.
+   Clique no link do diagnóstico (desde 01/12/2026): só nas páginas da lista PONTES, para https://labdeinfra.github.io/diagnostico/;
+   manda clique-diagnostico/<página>, a marca de robô e o valor aleatório.
    O endereço do contador e a lista de campanhas ficam SÓ aqui. Avaliação: docs/privacidade-contador-legitimo-interesse.md */
 (function () {
   var ENDERECO = 'https://labdeinfra.goatcounter.com/count';
@@ -80,12 +82,22 @@
     var url = ENDERECO + '?' + partes.join('&');
     if (!(navigator.sendBeacon && navigator.sendBeacon(url))) new Image().src = url;
   }
+  /* LISTA FECHADA das páginas com o link para /diagnostico/ (Consultoria de TI, decisão do Diretor, 01/12/2026):
+     caminho da página onde o clique aconteceu -> nome fixo. Clique em /diagnostico/ vindo de outra página não gera evento. */
+  var PONTES = Object.create(null);
+  PONTES['/inventario-ti/'] = 'inventario-ti';
+  PONTES['/politica-de-backup/'] = 'politica-de-backup';
   function clique(ev) {
     try {
       if (ev.type === 'auxclick' && ev.button !== 1) return;  // só o botão do meio (abrir em outra aba)
       var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
       if (!a) return;
       var destino = new URL(a.href, location.href);  // origem = protocolo + domínio + porta
+      if (destino.origin === location.origin && destino.pathname === '/diagnostico/' && !destino.username && !destino.password) {
+        var pagina = Object.prototype.hasOwnProperty.call(PONTES, location.pathname) ? PONTES[location.pathname] : null;
+        if (typeof pagina === 'string') enviar({ p: 'clique-diagnostico/' + pagina, e: 'true' });
+        return;
+      }
       if (destino.origin !== ORIGEM_CHECKOUT || destino.username || destino.password) return;
       if (!Object.prototype.hasOwnProperty.call(CHECKOUTS, destino.pathname)) return;
       var produto = CHECKOUTS[destino.pathname];
