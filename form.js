@@ -9,6 +9,17 @@
   var botao = document.getElementById('botao');
   var frame = document.getElementById('envio');
   var ok = document.getElementById('ok');
+
+  // ORIGEM (campo oculto do Brevo): "site-labs"/"site-checklist" por padrão; com UTM, utm_source-utm_medium.
+  var origemCampo = form.querySelector('input[name="ORIGEM"]');
+  if (origemCampo) {
+    var q = new URLSearchParams(location.search);
+    var fonte = q.get('utm_source');
+    if (fonte) {
+      var meio = q.get('utm_medium');
+      origemCampo.value = (fonte + (meio ? '-' + meio : '')).toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 60);
+    }
+  }
   var texto = botao.textContent;
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var caixa = form.closest ? form.closest('[data-origem]') : null;
