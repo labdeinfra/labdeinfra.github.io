@@ -78,7 +78,8 @@
      'busca-ssh-recusado-ou-timeout',
      'busca-certificado-ssl-expirado',
      'busca-teste-restauracao-backup',
-     'guias'
+     'guias',
+     'labs'  // isca /labs/ (02/12/2026, pedido de Conteúdo e Produtos)
   ].forEach(function (o) { INSCRICOES[o] = 'inscricao-' + o; });
   function enviar(dados) {
     dados.b = navigator.webdriver ? 153 : 0;
