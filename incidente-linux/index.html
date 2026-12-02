@@ -36,6 +36,12 @@
   .amostra-aviso { color: var(--suave); margin-top: 10px; }
   .amostra-comprar { margin-top: 12px; text-align: center; }
   .amostra-comprar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; }
+  .faixa-fixa { display: none; }
+  @media (max-width: 640px) {
+    .faixa-fixa { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--azul-escuro); box-shadow: 0 -4px 16px rgba(0,0,0,.18); }
+    .faixa-fixa .botao { display: flex; width: 100%; justify-content: center; min-height: 48px; font-size: 15px; white-space: nowrap; }
+    body { padding-bottom: 76px; }
+  }
 </style>
 </head>
 <body>
@@ -52,31 +58,23 @@
     <div class="wrap" data-enter>
       <div>
         <span class="selo">Pré-venda · R$ 37 até 10/12 às 21h de Brasília</span>
-        <h1>Do chamado ao relatório de incidente Linux</h1>
-        <p class="sub">Guia gravado e exercício com caso fictício para quem atende chamados de TI. Pratique separar fatos de hipóteses e escrever um relatório de incidente Linux.</p>
+        <h1>Escreva um relatório de incidente Linux, do chamado à conclusão</h1>
+        <p class="sub">Guia gravado, exercício com evidências prontas e modelo de relatório. Você investiga um caso fictício e entrega fatos, hipóteses e próximos passos. Sem instalar Linux.</p>
         <div class="acoes">
           <a class="botao botao-principal checkout" data-src="oferta-topo" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
         </div>
-        <p class="heroi-nota">Link de acesso por e-mail a partir de 11/12, após a aprovação do pagamento.</p>
-        <p class="heroi-nota">Você pode pedir reembolso integral por e-mail em até 7 dias corridos da liberação do material.</p>
+        <p class="heroi-nota">Pagamento na Kiwify: Pix, boleto ou cartão. Preço de pré-venda: R$ 37 até 10/12 às 21h (Brasília). O link de acesso chega por e-mail a partir de 11/12, após a aprovação do pagamento. Garantia de 7 dias após a liberação do material.</p>
       </div>
     </div>
   </section>
 
   <section class="compacta">
     <div class="wrap estreito">
-      <h2 class="titulo-secao">O que você recebe</h2>
-      <ul class="lista">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guia gravado, narrado, mostrando o caminho da investigação.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exercício escrito com evidências de um caso fictício.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modelo de relatório de incidente para preencher.</span></li>
-      </ul>
-
-      <!-- Amostra do guia (30/11/2026). Sai junto com a oferta às 21h de 10/12/2026. -->
-      <h2 class="titulo-secao" style="margin-top:44px" id="amostra">Ouça um trecho do guia</h2>
-      <p class="amostra-aviso" id="amostra-aviso">Este é um trecho do guia gravado do laboratório, narrado com voz gerada por IA, sobre um caso fictício.</p>
+      <!-- Amostra do guia (30/11/2026; subida em 02/12/2026). Sai junto com a oferta às 21h de 10/12/2026, com a faixa fixa e o bloco de prazo. -->
+      <h2 class="titulo-secao" id="amostra">Ouça um trecho antes de decidir</h2>
+      <p class="amostra-aviso" id="amostra-aviso">O caso: às 9h17, três pessoas abrem um chamado e o portal interno mostra erro 502. Neste trecho do guia você ouve como separar o que foi visto do que é suposição. Narração com voz gerada por IA; caso totalmente fictício.</p>
       <div class="amostra">
-        <video controls preload="none" playsinline poster="amostra-guia-capa.jpg" width="1080" height="1920" aria-label="Trecho do guia gravado, 45 segundos" aria-describedby="amostra-aviso">
+        <video controls preload="metadata" playsinline poster="amostra-guia-capa.jpg" width="1080" height="1920" aria-label="Trecho do guia gravado, 45 segundos" aria-describedby="amostra-aviso">
           <source src="amostra-guia.mp4" type="video/mp4">
           Seu navegador não toca este vídeo. <a href="amostra-guia.mp4">Abra o trecho do guia</a>.
         </video>
@@ -84,7 +82,14 @@
       <div class="faq" style="margin-top:16px">
         <details><summary>Ler a transcrição do trecho</summary><p>Um serviço Linux caiu, e o chamado chegou para você. Neste guia, a gente faz o caminho inteiro. Vamos do chamado até o relatório de incidente. O caso é todo fictício. A empresa, as pessoas e os dados foram inventados para treino. Você não precisa instalar Linux nem entrar em servidor nenhum. As evidências já estão prontas no exercício. Deixe o exercício e o modelo de relatório abertos do lado. E venha comigo.</p><p>Começa assim. Às nove e dezessete, três pessoas da expedição abrem um chamado. Elas trabalham na empresa fictícia do exercício. O portal interno mostra erro quinhentos e dois. Todos os horários do caso são de Brasília. Primeira regra de quem investiga: separe o que alguém viu do que você supõe. Guarde duas perguntas para o seu resumo. O que, de fato, foi observado? E o que ainda não foi medido? Afirme apenas o que as evidências mostram.</p></details>
       </div>
-      <p class="amostra-comprar"><a href="#comprar">Ver prazo e comprar</a></p>
+      <p class="amostra-comprar"><a class="botao botao-principal checkout" data-src="oferta-amostra" href="https://pay.kiwify.com.br/QD2A2Ru">Gostei, quero por R$ 37</a></p>
+
+      <h2 class="titulo-secao" style="margin-top:44px">O que você recebe</h2>
+      <ul class="lista">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guia gravado, narrado, mostrando o caminho da investigação.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exercício escrito com evidências de um caso fictício.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modelo de relatório de incidente para preencher.</span></li>
+      </ul>
 
       <h2 class="titulo-secao" style="margin-top:44px">Como funciona</h2>
       <ul class="lista simples">
@@ -95,7 +100,7 @@
 
       <div class="caixa-preco" id="comprar">
         <p class="preco">R$ 37</p>
-        <p class="prazo"><strong>Pré-venda: R$ 37, até 10/12 às 21h (Brasília).</strong></p>
+        <p class="prazo"><strong>Preço de pré-venda até 10/12/2026, 21h (Brasília). Depois disso a oferta sai do site.</strong></p>
         <a class="botao botao-principal checkout" data-src="oferta-fim" href="https://pay.kiwify.com.br/QD2A2Ru">Quero o laboratório por R$ 37</a>
       </div>
 
@@ -130,6 +135,8 @@
     <nav aria-label="Rodapé"><a href="../">Início</a><a href="../privacidade/">Privacidade</a></nav>
   </div>
 </footer>
+<!-- Faixa fixa só no celular (02/12/2026). Sai junto com a oferta às 21h de 10/12/2026. -->
+<div class="faixa-fixa"><a class="botao botao-principal checkout" data-src="oferta-fim" href="https://pay.kiwify.com.br/QD2A2Ru">R$ 37 até 10/12 às 21h (Brasília) · Comprar</a></div>
 <script>
   (function () {
     // ÚNICO lugar do link de compra usado pelo script (os botões têm o mesmo link para quem navega sem JavaScript).
