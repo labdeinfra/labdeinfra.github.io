@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publicador Lab de Infra | App do YouTube</title>
+<meta name="description" content="Ferramenta interna do Lab de Infra que publica Shorts no próprio canal @labdeinfrabr pela YouTube Data API.">
+<link rel="canonical" href="https://labdeinfra.github.io/youtube-app/">
+<link rel="icon" href="/perfil.png">
+<link rel="stylesheet" href="/estilo.css">
+<style>
+  .texto-legal { max-width: 720px; padding-top: 40px; padding-bottom: 64px; }
+  .texto-legal h1 { color: var(--azul); font-size: 30px; margin: 18px 0 6px; }
+  .texto-legal h2 { color: var(--azul); font-size: 19px; margin: 28px 0 8px; }
+  .texto-legal p, .texto-legal li { color: var(--texto); }
+  .texto-legal .data { color: var(--suave); font-size: 15px; }
+  .texto-legal ul { padding-left: 22px; }
+  .voltar { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; }
+</style>
+</head>
+<body>
+<main class="wrap texto-legal">
+  <a class="voltar" href="/">← Lab de Infra</a>
+  <h1>Publicador Lab de Infra</h1>
+  <p class="data">Última atualização: 04/12/2026</p>
+  <p>O Publicador Lab de Infra é uma ferramenta interna do Lab de Infra. Ela publica os Shorts do Lab no próprio canal do Lab no YouTube, <a href="https://www.youtube.com/@labdeinfrabr">@labdeinfrabr</a>, usando a YouTube Data API.</p>
+  <h2>O que a ferramenta faz</h2>
+  <ul>
+    <li>Envia ao canal @labdeinfrabr os vídeos curtos preparados pela equipe do Lab de Infra, com título e descrição.</li>
+    <li>Lê os dados do próprio canal, como o nome e o identificador, para conferir que o envio vai para o canal certo.</li>
+    <li>Lê o estado dos vídeos que ela mesma enviou, como a privacidade e o processamento.</li>
+  </ul>
+  <h2>Quem usa</h2>
+  <p>Só o Lab de Infra, no servidor dele, com a conta Google do próprio Lab. A ferramenta não é oferecida ao público, não pede login de outras pessoas e não acessa canais de terceiros.</p>
+  <h2>Documentos</h2>
+  <ul>
+    <li><a href="/youtube-app/privacidade/">Política de Privacidade do Publicador Lab de Infra</a></li>
+    <li><a href="/termos/">Termos de Serviço do site e do Publicador Lab de Infra</a></li>
+    <li><a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a></li>
+  </ul>
+  <p>Contato: <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>.</p>
+</main>
+<footer class="rodape"><div class="wrap"><p>Lab de Infra</p><nav aria-label="Rodapé"><a href="/">Início</a><a href="/youtube-app/">Publicador do YouTube</a><a href="/youtube-app/privacidade/">Privacidade do app</a><a href="/termos/">Termos</a></nav></div></footer>
+</body>
+</html>
