@@ -36,20 +36,23 @@
     <li>lê o estado dos vídeos que enviou (privacidade e processamento) e pode passar um desses vídeos para privado.</li>
   </ul>
   <p>O app não acessa, não coleta e não guarda dados de outras pessoas: nem de espectadores, nem de inscritos, nem de outros canais.</p>
+  <p><strong>Permissão pedida:</strong> <code>https://www.googleapis.com/auth/youtube</code>. Ela é usada só para enviar vídeos ao canal @labdeinfrabr, ler o estado deles e passar um deles para privado. O app não usa a permissão para outra coisa. A permissão mais restrita para envio (<code>youtube.upload</code>) não é aceita pelo fluxo de autorização que o app usa.</p>
+
 
   <h2>3. Onde os dados ficam</h2>
   <ul>
-    <li>A autorização (o token de atualização do Google) fica num arquivo no servidor do Lab de Infra, com acesso restrito ao usuário que roda o app. Ela não é compartilhada, vendida nem enviada a terceiros.</li>
-    <li>O app guarda um registro das próprias chamadas (data, tipo de chamada e resposta, sem o token) e uma lista dos vídeos que enviou (identificador, data e privacidade), para não enviar o mesmo vídeo duas vezes.</li>
-    <li>Nada disso é usado para publicidade, nem para treinar modelos de inteligência artificial.</li>
+    <li>A autorização (o token de atualização do Google) fica num arquivo ou no cofre de segredos do servidor do Lab de Infra, com acesso restrito ao usuário que roda o app. O token nunca é mostrado nem enviado a ninguém.</li>
+    <li>O app guarda um registro das próprias chamadas (data, tipo de chamada e resposta, sem o token). Linhas com mais de 30 dias são apagadas automaticamente.</li>
+    <li>O app guarda também uma lista dos vídeos que enviou (identificador, data, privacidade e uma impressão digital, ou hash, do arquivo). Ela serve só para não enviar o mesmo vídeo duas vezes e fica enquanto o app existir; o estado de cada vídeo é lido de novo do YouTube antes de qualquer uso.</li>
+    <li>Os resultados das chamadas (dados do próprio canal do Lab) podem ser lidos pelas ferramentas de inteligência artificial descritas na <a href="/privacidade/">política do site</a>, e o Lab não os usa para publicidade nem para treinar modelos.</li>
   </ul>
 
   <h2>4. Uso limitado</h2>
-  <p>O uso e a transferência, pelo Publicador Lab de Infra, de informações recebidas das APIs do Google seguem a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, inclusive os requisitos de uso limitado.</p>
+  <p>O uso e a transferência, a qualquer outro aplicativo, das informações recebidas das APIs do Google pelo Publicador Lab de Infra seguirão a <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Dados do Usuário dos Serviços de API do Google</a>, inclusive os requisitos de Uso Limitado.</p>
 
   <h2>5. Como revogar o acesso e apagar os dados</h2>
   <ul>
-    <li>O acesso pode ser revogado a qualquer momento na página de permissões da conta Google: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Depois disso, o app não consegue mais publicar nem ler o canal.</li>
+    <li>O acesso pode ser revogado a qualquer momento nas configurações de segurança da conta Google: <a href="https://security.google.com/settings/security/permissions">security.google.com/settings/security/permissions</a> (endereço atual da mesma página: <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>). Depois disso, o app não consegue mais publicar nem ler o canal, e a autorização e os registros guardados no servidor são apagados em até 7 dias.</li>
     <li>Para pedir que o Lab de Infra apague a autorização e os registros guardados no servidor, escreva para <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>. O pedido é atendido em até 7 dias.</li>
   </ul>
 
