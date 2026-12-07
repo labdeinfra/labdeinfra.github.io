@@ -31,7 +31,7 @@
                  'vmstat-linux', 'dominio-dns-windows', 'memoria-free-linux', 'servico-nao-voltou-linux', 'hora-dominio-windows', 'permission-denied-script', 'quem-reiniciou-windows', 'qual-linux-servidor',
                  'como-escrever-relatorio-incidente', 'linha-do-tempo-incidente', 'causa-raiz-incidente', 'relatorio-gestor-1-minuto',
                  'crontab-nao-rodou-linux', 'ssh-recusado-ou-timeout-linux', 'certificado-ssl-expirado-linux', 'teste-restauracao-backup-ti'],  // incidente-linux: oferta P13, publicada em 29/11/2026
-    utm_campaign: ['perfil', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
+    utm_campaign: ['perfil', 'bio-direto', 'dm-lab', 'shorts-desc', 'isca-labs', 'isca-checklist', 'oferta-p13', 'kits', 'anuncio-bio',
                    'guia-inventario', 'guia-runbook', 'guia-relatorio', 'guia-laboratorio-ad', 'guia-analista-infra',
                    'guia-politica-backup', 'guia-logs-linux', 'guia-documentacao-rede',
                    'guia-porta-em-uso-linux', 'guia-disco-cheio-arquivo-apagado', 'guia-inodes-linux', 'guia-load-average-linux',
