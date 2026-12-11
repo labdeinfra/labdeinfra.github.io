@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Do chamado ao relatório de incidente Linux | Lab de Infra</title>
-<meta name="description" content="Um serviço Linux caiu. Você recebe as evidências, separa fato de hipótese e escreve o relatório que um analista de infraestrutura entregaria. Pré-venda: R$ 37, limitada a 30 vagas.">
+<title>Pré-venda encerrada: Do chamado ao relatório de incidente Linux | Lab de Infra</title>
+<meta name="description" content="A pré-venda do laboratório de incidente Linux encerrou em 10/12/2026. Veja o que quem comprou recebe e pegue a lista grátis dos 6 laboratórios.">
 <meta name="theme-color" content="#13263F">
-<meta property="og:title" content="Do chamado ao relatório de incidente Linux">
-<meta property="og:description" content="Guia gravado, exercício com caso fictício e modelo de relatório. Pré-venda: R$ 37, limitada a 30 vagas, até 10/12 às 21h (Brasília).">
+<meta property="og:title" content="Pré-venda encerrada: Do chamado ao relatório de incidente Linux">
+<meta property="og:description" content="As inscrições encerraram em 10/12/2026, às 21h de Brasília. Veja o que quem comprou recebe e pegue a lista grátis dos 6 laboratórios.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://labdeinfra.github.io/incidente-linux/">
 <meta property="og:locale" content="pt_BR">
@@ -15,7 +15,7 @@
 <link rel="icon" href="../perfil.png">
 <link rel="stylesheet" href="../estilo.css">
 <style>
-  .heroi .wrap { max-width: 760px; grid-template-columns: minmax(0, 1fr); }
+  .heroi .wrap { max-width: 760px; }
   .heroi .acoes .botao { min-width: 260px; }
   .estreito { max-width: 760px; }
   .lista { list-style: none; padding: 0; margin: 20px 0 0; display: grid; gap: 10px; }
@@ -23,29 +23,8 @@
   .lista svg { width: 22px; height: 22px; color: var(--verde); flex: none; margin-top: 2px; }
   .lista.simples li { background: transparent; border: 0; padding: 6px 0; }
   .lista.simples svg { color: var(--azul); }
-  .caixa-preco { margin-top: 28px; background: var(--cartao); border: 2px solid var(--azul); border-radius: var(--raio); padding: 22px; box-shadow: var(--sombra); }
-  .caixa-preco .preco { font-size: 40px; font-weight: bold; color: var(--azul-escuro); letter-spacing: -.02em; }
-  .caixa-preco .prazo { color: var(--suave); margin: 2px 0 18px; }
-  .caixa-preco .botao { width: 100%; }
   .garantia p { color: var(--texto); }
-  .heroi-nota { color: #D7E2EF; font-size: 15px; max-width: 34em; margin-top: 12px; }
-  .heroi-nota + .heroi-nota { margin-top: 4px; }
-  /* Contador de prazo (ordem do dono, 03/12/2026): só prazo, nunca quantidade. Some sozinho às 21h de 10/12. */
-  .contador-prazo { font-weight: bold; margin: 12px 0 0; }
-  .heroi .contador-prazo { color: #FFFFFF; }
-  .caixa-preco .contador-prazo { color: var(--azul-escuro); margin: 0 0 14px; }
   main > section.compacta { padding: clamp(40px, 6vw, 72px) 0; }
-  .amostra { margin: 16px auto 0; max-width: 320px; }
-  .amostra video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: var(--raio); background: #0E1B2E; box-shadow: var(--sombra); }
-  .amostra-aviso { color: var(--suave); margin-top: 10px; }
-  .amostra-comprar { margin-top: 12px; text-align: center; }
-  .amostra-comprar a { display: inline-flex; align-items: center; min-height: 44px; font-weight: bold; }
-  .faixa-fixa { display: none; }
-  @media (max-width: 640px) {
-    .faixa-fixa { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--azul-escuro); box-shadow: 0 -4px 16px rgba(0,0,0,.18); }
-    .faixa-fixa .botao { display: flex; width: 100%; justify-content: center; min-height: 48px; font-size: 15px; white-space: nowrap; }
-    body { padding-bottom: 76px; }
-  }
 </style>
 </head>
 <body>
@@ -61,55 +40,25 @@
   <section class="heroi" style="padding:0">
     <div class="wrap" data-enter>
       <div>
-        <span class="selo">Pré-venda · R$ 37 · 30 vagas · até 10/12 às 21h de Brasília</span>
+        <span class="selo">Pré-venda encerrada</span>
         <h1>Do chamado ao relatório de incidente Linux</h1>
-        <p class="sub">No caso fictício, o portal mostra erro 502. Investigue com evidências prontas e preencha seu relatório com fatos, hipóteses e próximos passos. Inclui guia gravado, exercício e modelo de relatório.</p>
+        <p class="sub">As inscrições encerraram em 10/12/2026, às 21h de Brasília.</p>
         <div class="acoes">
-          <a class="botao botao-principal checkout" data-src="oferta-topo" href="https://pay.kiwify.com.br/QD2A2Ru">Comprar por R$ 37 na Kiwify</a>
+          <a class="botao botao-principal" href="../labs/?utm_source=site&amp;utm_medium=incidente-linux&amp;utm_campaign=isca-labs">Quero a lista grátis dos 6 laboratórios</a>
         </div>
-        <p class="contador-prazo" data-contador-prazo hidden></p>
-        <p class="heroi-nota"><a href="#amostra" style="color:inherit;text-decoration:underline">Ouça 45 segundos do guia gravado (voz gerada por IA)</a>.</p>
-        <p class="heroi-nota">Pix, boleto ou cartão. Acesso por e-mail a partir de 11/12, após a aprovação do pagamento. Garantia de 7 dias após a liberação do material.</p>
       </div>
     </div>
   </section>
 
   <section class="compacta">
     <div class="wrap estreito">
-      <!-- Amostra do guia (30/11/2026; subida em 02/12/2026). Sai junto com a oferta às 21h de 10/12/2026, com a faixa fixa e o bloco de prazo. -->
-      <h2 class="titulo-secao" id="amostra">Ouça um trecho do guia gravado</h2>
-      <p class="amostra-aviso" id="amostra-aviso">O caso: às 9h17, três pessoas abrem um chamado e o portal interno mostra erro 502. Neste trecho do guia você ouve como separar o que foi visto do que é suposição. Narração com voz gerada por IA; caso totalmente fictício.</p>
-      <div class="amostra">
-        <video controls preload="metadata" playsinline poster="amostra-guia-capa.jpg" width="1080" height="1920" aria-label="Trecho do guia gravado, 45 segundos" aria-describedby="amostra-aviso">
-          <source src="amostra-guia.mp4" type="video/mp4">
-          Seu navegador não toca este vídeo. <a href="amostra-guia.mp4">Abra o trecho do guia</a>.
-        </video>
-      </div>
-      <div class="faq" style="margin-top:16px">
-        <details><summary>Ler a transcrição do trecho</summary><p>Um serviço Linux caiu, e o chamado chegou para você. Neste guia, a gente faz o caminho inteiro. Vamos do chamado até o relatório de incidente. O caso é todo fictício. A empresa, as pessoas e os dados foram inventados para treino. Você não precisa instalar Linux nem entrar em servidor nenhum. As evidências já estão prontas no exercício. Deixe o exercício e o modelo de relatório abertos do lado. E venha comigo.</p><p>Começa assim. Às nove e dezessete, três pessoas da expedição abrem um chamado. Elas trabalham na empresa fictícia do exercício. O portal interno mostra erro quinhentos e dois. Todos os horários do caso são de Brasília. Primeira regra de quem investiga: separe o que alguém viu do que você supõe. Guarde duas perguntas para o seu resumo. O que, de fato, foi observado? E o que ainda não foi medido? Afirme apenas o que as evidências mostram.</p></details>
-      </div>
-      <p class="amostra-comprar"><a class="botao botao-principal checkout" data-src="oferta-amostra" href="https://pay.kiwify.com.br/QD2A2Ru">Comprar por R$ 37 na Kiwify</a></p>
-
-      <h2 class="titulo-secao" style="margin-top:44px">O que você recebe</h2>
+      <h2 class="titulo-secao">Se você comprou</h2>
       <ul class="lista">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guia gravado, narrado, mostrando o caminho da investigação.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Exercício escrito com evidências de um caso fictício.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Modelo de relatório de incidente para preencher.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Você recebe o guia gravado, o exercício escrito com evidências de um caso fictício e o modelo de relatório de incidente.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pagamento aprovado até 11/12/2026: o acesso sai a partir de 11/12/2026.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pagamento aprovado depois de 11/12/2026, em pedido feito até 10/12/2026 às 21h de Brasília: o acesso sai em até 1 dia útil após a aprovação.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A Kiwify envia o link ao e-mail usado na compra. Se não encontrar, escreva para <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>.</span></li>
       </ul>
-
-      <h2 class="titulo-secao" style="margin-top:44px">Como funciona</h2>
-      <ul class="lista simples">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>Pedidos feitos até 10/12/2026 às 21h de Brasília recebem os materiais após a aprovação do pagamento, inclusive quando ela ocorrer depois do corte. Se aprovado até 11/12/2026, o acesso sai a partir de 11/12/2026. Se aprovado depois dessa data, o acesso sai em até 1 dia útil após a aprovação. A Kiwify envia o link ao e-mail usado na compra.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>No seu ritmo, pelo celular ou computador. Nada ao vivo.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>Não precisa instalar Linux nem acessar servidor.</span></li>
-      </ul>
-
-      <div class="caixa-preco" id="comprar">
-        <p class="preco">R$ 37</p>
-        <p class="prazo"><strong>Pré-venda de R$ 37, limitada a 30 vagas. Encerra ao atingir 30 pagamentos aprovados ou em 10/12 às 21h de Brasília, o que vier primeiro.</strong></p>
-        <p class="contador-prazo" data-contador-prazo hidden></p>
-        <a class="botao botao-principal checkout" data-src="oferta-fim" href="https://pay.kiwify.com.br/QD2A2Ru">Comprar por R$ 37 na Kiwify</a>
-      </div>
 
       <div class="garantia">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
@@ -118,6 +67,13 @@
           <p>Peça reembolso integral em até 7 dias corridos da liberação do material para seu pedido, pelo e-mail <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>. Você também pode usar o formulário da Kiwify em até 7 dias corridos da compra.</p>
         </div>
       </div>
+
+      <h2 class="titulo-secao" style="margin-top:44px">Não comprou a tempo?</h2>
+      <ul class="lista simples">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>A pré-venda não aceita novos pedidos.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/></svg><span>A lista grátis traz 6 laboratórios para montar em casa: AD, DNS e DHCP, firewall, VLAN, backup e monitoramento. O PDF chega no seu e-mail.</span></li>
+      </ul>
+      <div class="acoes"><a class="botao botao-principal" href="../labs/?utm_source=site&amp;utm_medium=incidente-linux&amp;utm_campaign=isca-labs">Quero a lista grátis</a></div>
     </div>
   </section>
 
@@ -125,12 +81,10 @@
     <div class="wrap estreito">
       <h2 class="titulo-secao">Perguntas frequentes</h2>
       <div class="faq">
-        <details><summary>O que eu compro?</summary><p>Um guia gravado, um exercício escrito com evidências de um caso fictício e um modelo de relatório de incidente. É material de estudo. Não promete emprego nem aprovação.</p></details>
-        <details><summary>Quando recebo?</summary><p>Após a aprovação do pagamento, o acesso chega por e-mail. A liberação começa em 11/12. Pedidos feitos antes do encerramento são honrados mesmo se a aprovação ocorrer depois.</p></details>
-        <details><summary>Meu pagamento foi aprovado depois do encerramento. E agora?</summary><p>Se você fez o pedido antes do encerramento, recebe o material após a aprovação. Quem pagar e ultrapassar o limite ao mesmo tempo que outras pessoas também recebe o material normalmente.</p></details>
-        <details><summary>Preciso de Linux, de um servidor ou de aparecer ao vivo?</summary><p>Não. As evidências vêm prontas no exercício, tudo é gravado e escrito, e basta um celular ou computador.</p></details>
+        <details><summary>Ainda dá para comprar?</summary><p>Não. A pré-venda encerrou em 10/12/2026, às 21h de Brasília.</p></details>
+        <details><summary>Comprei. Quando recebo?</summary><p>Pedidos feitos até 10/12/2026 às 21h de Brasília recebem os materiais após a aprovação do pagamento, inclusive quando ela ocorrer depois do corte. Se aprovado até 11/12/2026, o acesso sai a partir de 11/12/2026. Se aprovado depois dessa data, o acesso sai em até 1 dia útil após a aprovação. A Kiwify envia o link ao e-mail usado na compra.</p></details>
+        <details><summary>Meu pagamento foi aprovado depois das 21h de 10/12. E agora?</summary><p>Se o pedido foi feito até 10/12/2026 às 21h de Brasília, você recebe os mesmos materiais. Se aprovado depois de 11/12/2026, o acesso sai em até 1 dia útil após a aprovação.</p></details>
         <details><summary>Como funciona a garantia?</summary><p>Peça reembolso integral em até 7 dias corridos da liberação do material para seu pedido, pelo e-mail <a href="mailto:labdeinfra@gmail.com">labdeinfra@gmail.com</a>. Você também pode usar o formulário da Kiwify em até 7 dias corridos da compra.</p></details>
-        <details><summary>Até quando posso comprar?</summary><p>Até 30 pagamentos aprovados ou 10/12 às 21h de Brasília, o que vier primeiro.</p></details>
       </div>
     </div>
   </section>
@@ -142,86 +96,6 @@
     <nav aria-label="Rodapé"><a href="../">Início</a><a href="../privacidade/">Privacidade</a></nav>
   </div>
 </footer>
-<!-- Faixa fixa só no celular (02/12/2026). Sai junto com a oferta às 21h de 10/12/2026. -->
-<div class="faixa-fixa"><a class="botao botao-principal checkout" data-src="oferta-fim" href="https://pay.kiwify.com.br/QD2A2Ru">Comprar por R$ 37 na Kiwify</a></div>
-<script>
-  (function () {
-    // ÚNICO lugar do link de compra usado pelo script (os botões têm o mesmo link para quem navega sem JavaScript).
-    var CHECKOUT = 'https://pay.kiwify.com.br/QD2A2Ru';
-    // Repassa ao checkout os parâmetros da visita (UTM e afiliado da Kiwify), como em /kits/.
-    var q = new URLSearchParams(location.search);
-    if (!q.has('utm_source')) {
-      // Sem parâmetro: a origem vem do domínio de onde a pessoa veio (Vendas, 30/11/2026). Vale só para o link do
-      // botão; o contador não muda.
-      var o = origemPelaReferencia(document.referrer);
-      Object.keys(o).forEach(function (k) { q.set(k, o[k]); });
-      q.set('utm_campaign', 'oferta-p13');
-    }
-    document.querySelectorAll('a.checkout').forEach(function (a) {
-      if (!/^https:\/\//.test(CHECKOUT)) { a.setAttribute('href', CHECKOUT); return; }
-      var u = new URL(CHECKOUT);
-      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
-      // Qual botão: src=oferta-topo ou oferta-fim. O src da visita, se existir, tem preferência.
-      if (!u.searchParams.has('src') && a.getAttribute('data-src')) u.searchParams.set('src', a.getAttribute('data-src'));
-      a.href = u.toString();
-    });
-    function origemPelaReferencia(ref) {
-      var h = '';
-      try { h = ref ? new URL(ref).hostname.toLowerCase() : ''; } catch (e) { h = ''; }
-      function de(d) { return h === d || h.slice(-(d.length + 1)) === '.' + d; }
-      if (!h) return { utm_source: 'direto', utm_medium: 'nenhum' };
-      if (de('labdeinfra.github.io')) return { utm_source: 'site', utm_medium: 'incidente-linux' };
-      if (de('tabnews.com.br')) return { utm_source: 'tabnews', utm_medium: 'comunidade' };
-      if (de('vivaolinux.com.br')) return { utm_source: 'vivaolinux', utm_medium: 'comunidade' };
-      if (/(^|\.)google\.[a-z.]+$/.test(h)) return { utm_source: 'google', utm_medium: 'busca' };
-      if (de('instagram.com') || de('facebook.com')) return { utm_source: 'instagram', utm_medium: 'referencia' };
-      if (de('youtube.com') || h === 'youtu.be') return { utm_source: 'youtube', utm_medium: 'referencia' };
-      return { utm_source: 'referencia', utm_medium: 'referencia', utm_content: h.slice(0, 100) };
-    }
-  })();
-</script>
-<script>
-  // Contador de prazo e vagas (ordem do dono, 03/12/2026; textos de Vendas). Data de Brasília, em dias de calendário.
-  // Pré-venda limitada a 30 vagas: fecha com 30 pagamentos aprovados ou em 10/12 às 21h, o que vier primeiro.
-  // vagas.json é publicado por ferramentas/site/vagas_p13.py (leitura da Kiwify no servidor; a chave nunca vem à página)
-  // só a partir de 15 aprovados. "Restam X" só com leitura de até 10 min, com o horário. encerrado=true tira a compra.
-  (function () {
-    var FIM = Date.UTC(2026, 11, 11, 0, 0); // 10/12/2026 21h de Brasília (UTC-3)
-    var vagas = null, timer;
-    function diaBrasilia(ms) { var d = new Date(ms - 3 * 3600 * 1000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
-    function hora(iso) { var d = new Date(new Date(iso).getTime() - 3 * 3600 * 1000); return d.getUTCHours() + 'h' + ('0' + d.getUTCMinutes()).slice(-2); }
-    function encerrar() {
-      document.querySelectorAll('a.checkout').forEach(function (a) { var b = a.closest('.acoes, .amostra-comprar, .faixa-fixa') || a; b.style.display = 'none'; a.style.display = 'none'; });
-      document.querySelectorAll('[data-contador-prazo]').forEach(function (el) { el.textContent = 'Vagas encerradas: a pré-venda atingiu o limite de 30 vagas.'; el.hidden = false; });
-      clearInterval(timer);
-    }
-    function atualiza() {
-      var agora = Date.now(), txt = '';
-      if (vagas && vagas.encerrado) { encerrar(); return; }
-      if (agora < FIM) {
-        var n = Math.round((Date.UTC(2026, 11, 10) - diaBrasilia(agora)) / 86400000);
-        txt = 'Pré-venda limitada a 30 vagas. ' + (n <= 0 ? 'Fecha hoje às 21h de Brasília.'
-          : n === 1 ? 'Falta 1 dia para 10/12, às 21h de Brasília.'
-          : 'Faltam ' + n + ' dias para 10/12, às 21h de Brasília.');
-        if (vagas && vagas.restantes > 0 && vagas.restantes <= 15 && vagas.lido_em &&
-            agora - new Date(vagas.lido_em).getTime() <= 10 * 60000) {
-          txt += (vagas.restantes === 1 ? ' Resta 1 vaga' : ' Restam ' + vagas.restantes + ' vagas') + ' (leitura das ' + hora(vagas.lido_em) + ').';
-        }
-      }
-      document.querySelectorAll('[data-contador-prazo]').forEach(function (el) { el.textContent = txt; el.hidden = !txt; });
-      if (!txt) clearInterval(timer);
-    }
-    function buscaVagas() {
-      if (!window.fetch) return;
-      fetch('/incidente-linux/vagas.json?t=' + Date.now(), { cache: 'no-store' })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { vagas = j; atualiza(); })
-        .catch(function () { vagas = null; atualiza(); });
-    }
-    timer = setInterval(function () { buscaVagas(); }, 60000);
-    atualiza(); buscaVagas();
-  })();
-</script>
 <script src="/contador.js" async></script>
 </body>
 </html>
